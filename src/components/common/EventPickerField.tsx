@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Plus, X } from 'lucide-react';
 import type { NetworkingEvent } from '@/types';
 import { createEvent } from '@/db/eventService';
+import { toLocalDateInput } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { Input, Label } from '@/components/ui/input';
 import { useToast } from '@/components/ui/toast';
@@ -27,6 +28,8 @@ export function EventPickerField({
   const [creating, setCreating] = useState(false);
   const [name, setName] = useState('');
   const [location, setLocation] = useState('');
+  const [startDate, setStartDate] = useState(() => toLocalDateInput(new Date().toISOString()));
+  const [endDate, setEndDate] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -47,14 +50,22 @@ export function EventPickerField({
     }
     setBusy(true);
     try {
+      const startIso = startDate
+        ? new Date(`${startDate}T00:00:00`).toISOString()
+        : new Date().toISOString();
+      const endIso = endDate ? new Date(`${endDate}T23:59:59`).toISOString() : undefined;
+
       const created = await createEvent({
         name: name.trim(),
         location: location.trim() || undefined,
-        startDate: new Date().toISOString(),
+        startDate: startIso,
+        endDate: endIso,
       });
       onChange(created.id);
       setName('');
       setLocation('');
+      setStartDate(toLocalDateInput(new Date().toISOString()));
+      setEndDate('');
       setCreating(false);
       toast({
         title: 'Event created & selected!',
@@ -144,6 +155,32 @@ export function EventPickerField({
                 }
               }}
             />
+          </div>
+          <div className="grid grid-cols-2 gap-2">
+            <div>
+              <Label htmlFor={`${id}-start`} className="text-[11px]">
+                Event date
+              </Label>
+              <Input
+                id={`${id}-start`}
+                type="date"
+                value={startDate}
+                onChange={(e) => setStartDate(e.target.value)}
+                className="mt-1"
+              />
+            </div>
+            <div>
+              <Label htmlFor={`${id}-end`} className="text-[11px]">
+                End date (optional)
+              </Label>
+              <Input
+                id={`${id}-end`}
+                type="date"
+                value={endDate}
+                onChange={(e) => setEndDate(e.target.value)}
+                className="mt-1"
+              />
+            </div>
           </div>
           {error && <p className="text-xs font-semibold text-red-700">{error}</p>}
           <div className="flex items-center gap-2">
