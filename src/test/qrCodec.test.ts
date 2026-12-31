@@ -49,6 +49,8 @@ describe('qrCodec', () => {
 
     const decoded = decodeProfilePayload(extracted!);
     expect(decoded.fullName).toBe('Arjun Menon');
+    // Automatically resolves GitHub avatar when no explicit avatarUrl is provided
+    expect(decoded.avatar).toBe('https://github.com/arjunmenon.png?size=200');
     expect(decoded.designation).toBe('Firmware Engineer');
     expect(decoded.organisation).toBe('OpenRobotic');
     expect(decoded.phone).toBe('+91 98765 43210');
@@ -100,6 +102,21 @@ describe('qrCodec', () => {
     expect(evaluateQrSize('a'.repeat(800), 'a'.repeat(700)).level).toBe('moderate');
     expect(evaluateQrSize('a'.repeat(1300), 'a'.repeat(1200)).level).toBe('large');
     expect(evaluateQrSize('a'.repeat(5000), 'a'.repeat(4200)).level).toBe('too_large');
+  });
+
+  it('encodes explicit https avatarUrl and rejects unsafe avatar schemes', () => {
+    const withUrl = {
+      ...sampleProfile,
+      avatarUrl: 'https://example.com/photo.jpg',
+    };
+    const encoded = encodeProfileForSharing(withUrl);
+    expect(encoded.payload.a).toBe('https://example.com/photo.jpg');
+    expect(decodeProfilePayload(encoded.encoded).avatar).toBe('https://example.com/photo.jpg');
+
+    const unsafe = LZString.compressToEncodedURIComponent(
+      JSON.stringify({ v: 1, n: 'Bad', a: 'javascript:alert(1)' }),
+    );
+    expect(() => decodeProfilePayload(unsafe)).toThrow();
   });
 
   it('does not extract payloads from arbitrary URLs', () => {

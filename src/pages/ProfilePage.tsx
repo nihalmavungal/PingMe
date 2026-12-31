@@ -69,6 +69,9 @@ export function ProfilePage() {
                   ? {
                       fullName: profile.fullName,
                       avatar: profile.avatar,
+                      avatarUrl: profile.avatarUrl ?? '',
+                      embedMiniAvatarInQr: Boolean(profile.embedMiniAvatarInQr),
+                      qrAvatarThumbnail: profile.qrAvatarThumbnail,
                       bio: profile.bio ?? '',
                       designation: profile.designation ?? '',
                       organisation: profile.organisation ?? '',

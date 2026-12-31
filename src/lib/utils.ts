@@ -148,7 +148,7 @@ export function slugifyFilename(name: string): string {
 export const MAX_AVATAR_BYTES = 5 * 1024 * 1024;
 
 /**
- * Resizes an uploaded image into a compact square-ish WebP/JPEG data URL
+ * Resizes an uploaded image into a compact square-ish JPEG data URL
  * so local IndexedDB storage stays fast and lean.
  */
 export async function compressAvatarFile(file: File, maxSize = 320): Promise<string> {
@@ -184,6 +184,37 @@ export async function compressAvatarFile(file: File, maxSize = 320): Promise<str
       img.src = String(reader.result);
     };
     reader.readAsDataURL(file);
+  });
+}
+
+/**
+ * Generates an ultra-compact square thumbnail (<= ~2.2 KB) suitable for optional embedding in QR codes.
+ */
+export async function compressAvatarDataUrlForQr(dataUrl: string, size = 48): Promise<string | undefined> {
+  if (typeof document === 'undefined' || !dataUrl.startsWith('data:image/')) return undefined;
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.onerror = () => resolve(undefined);
+    img.onload = () => {
+      const canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return resolve(undefined);
+      // Center-crop square
+      const side = Math.min(img.width, img.height);
+      const sx = (img.width - side) / 2;
+      const sy = (img.height - side) / 2;
+      ctx.drawImage(img, sx, sy, side, side, 0, 0, size, size);
+      // Prefer WebP for tiny size; fallback to JPEG
+      let out = canvas.toDataURL('image/webp', 0.35);
+      if (out.length > 2600) out = canvas.toDataURL('image/webp', 0.22);
+      if (!out.startsWith('data:image/webp') || out.length > 2600) {
+        out = canvas.toDataURL('image/jpeg', 0.32);
+      }
+      resolve(out.length <= 2600 ? out : undefined);
+    };
+    img.src = dataUrl;
   });
 }
 

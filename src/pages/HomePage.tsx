@@ -14,6 +14,7 @@ import { QRCodeSVG } from 'qrcode.react';
 import { useActiveEvent, useConnections, useEvents, useProfile, useSettings } from '@/hooks/useAppData';
 import { createConnection } from '@/db/connectionService';
 import { encodeProfileForSharing } from '@/services/qrCodec';
+import { extractGitHubAvatarUrl } from '@/lib/socialPlatforms';
 import { copyToClipboard } from '@/lib/utils';
 import { Avatar } from '@/components/common/Avatar';
 import { ContactForm, type ContactFormValues } from '@/components/common/ContactForm';
@@ -132,7 +133,7 @@ export function HomePage() {
 
         <div className="flex items-center gap-3.5 sm:gap-4 pr-11">
           <Avatar
-            src={profile?.avatar}
+            src={profile?.avatar || profile?.avatarUrl || extractGitHubAvatarUrl(profile?.socialLinks)}
             name={profile?.fullName || 'You'}
             size="lg"
             className="sm:h-22 sm:w-22 sm:text-2xl border-[#171717] shadow-[2px_2px_0px_#171717]"

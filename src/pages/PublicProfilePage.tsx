@@ -99,6 +99,7 @@ export function PublicProfilePage() {
           <LimeStrokes className="absolute right-4 top-4 h-6 w-7" />
           <div className="flex flex-col items-center text-center space-y-3">
             <Avatar
+              src={profile.avatar}
               name={profile.fullName}
               size="xl"
               className="border-[#171717] shadow-[3px_3px_0px_#171717]"

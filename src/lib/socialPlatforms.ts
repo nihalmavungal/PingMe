@@ -75,3 +75,18 @@ export function normalizeSocialUrl(platform: SocialPlatform, rawInput: string): 
 
   return `https://${input}`;
 }
+
+export function extractGitHubAvatarUrl(socialLinks?: { platform: SocialPlatform; url: string }[]): string | undefined {
+  if (!socialLinks) return undefined;
+  const gh = socialLinks.find((l) => l.platform === 'github' && l.url);
+  if (!gh) return undefined;
+  try {
+    const parsed = new URL(gh.url);
+    if (!/^(www\.)?github\.com$/i.test(parsed.hostname)) return undefined;
+    const username = parsed.pathname.split('/').filter(Boolean)[0];
+    if (!username || !/^[A-Za-z0-9-]+$/.test(username)) return undefined;
+    return `https://github.com/${username}.png?size=200`;
+  } catch {
+    return undefined;
+  }
+}

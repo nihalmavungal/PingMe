@@ -20,6 +20,7 @@ export interface SocialLink {
 }
 
 export interface SharingPreferences {
+  avatar: boolean;
   bio: boolean;
   designation: boolean;
   organisation: boolean;
@@ -31,6 +32,7 @@ export interface SharingPreferences {
 }
 
 export const DEFAULT_SHARING_PREFERENCES: SharingPreferences = {
+  avatar: true,
   bio: true,
   designation: true,
   organisation: true,
@@ -45,6 +47,9 @@ export interface Profile {
   id: string;
   fullName: string;
   avatar?: string;
+  avatarUrl?: string;
+  embedMiniAvatarInQr?: boolean;
+  qrAvatarThumbnail?: string;
   bio?: string;
   designation?: string;
   organisation?: string;
@@ -125,6 +130,7 @@ export interface CompactSocialTuple extends Array<string | undefined> {
 export interface CompactProfilePayload {
   v: 1;
   n: string;
+  a?: string;
   b?: string;
   d?: string;
   o?: string;
@@ -138,6 +144,7 @@ export interface CompactProfilePayload {
 export interface DecodedProfile {
   version: number;
   fullName: string;
+  avatar?: string;
   bio?: string;
   designation?: string;
   organisation?: string;

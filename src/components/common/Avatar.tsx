@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { cn, getInitials } from '@/lib/utils';
 
 interface AvatarProps {
@@ -30,11 +31,25 @@ function pickColor(name?: string): string {
 }
 
 export function Avatar({ src, name, size = 'md', className }: AvatarProps) {
-  if (src && (src.startsWith('data:image/') || src.startsWith('https://') || src.startsWith('http://'))) {
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    setFailed(false);
+  }, [src]);
+
+  const validSrc =
+    !failed &&
+    src &&
+    (src.startsWith('data:image/') || src.startsWith('https://') || src.startsWith('http://'));
+
+  if (validSrc) {
     return (
       <img
         src={src}
         alt={name || 'Profile picture'}
+        loading="lazy"
+        referrerPolicy="no-referrer"
+        onError={() => setFailed(true)}
         className={cn(
           'shrink-0 rounded-full object-cover border-2 border-[var(--border)] bg-[var(--card)]',
           SIZE_CLASSES[size],

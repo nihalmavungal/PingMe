@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ArrowDown, ArrowUp, Plus, Trash2, Eye, EyeOff } from 'lucide-react';
 import type { SocialLink, SocialPlatform } from '@/types';
 import { SOCIAL_PLATFORMS, getPlatformLabel, normalizeSocialUrl } from '@/lib/socialPlatforms';
@@ -7,20 +7,55 @@ import { Button } from '@/components/ui/button';
 import { Input, Label } from '@/components/ui/input';
 import { SocialIcon } from './SocialIcon';
 
+export interface PendingSocialDraft {
+  platform: SocialPlatform;
+  urlInput: string;
+  customLabel: string;
+}
+
 interface SocialLinksEditorProps {
   value: SocialLink[];
   onChange: (next: SocialLink[]) => void;
   showShareToggle?: boolean;
+  onPendingDraftChange?: (draft: PendingSocialDraft | null) => void;
 }
 
-export function SocialLinksEditor({ value, onChange, showShareToggle = false }: SocialLinksEditorProps) {
-  const [platform, setPlatform] = useState<SocialPlatform>('linkedin');
+export function buildSocialLinkFromDraft(draft: PendingSocialDraft): SocialLink | null {
+  const raw = draft.urlInput.trim();
+  if (!raw) return null;
+  const normalized = normalizeSocialUrl(draft.platform, raw);
+  if (!isSafeUrl(normalized)) return null;
+  return {
+    id: createId(),
+    platform: draft.platform,
+    url: normalized,
+    label: draft.platform === 'custom' && draft.customLabel.trim() ? draft.customLabel.trim() : undefined,
+    share: true,
+  };
+}
+
+export function SocialLinksEditor({
+  value,
+  onChange,
+  showShareToggle = false,
+  onPendingDraftChange,
+}: SocialLinksEditorProps) {
+  const [platform, setPlatform] = useState<SocialPlatform>('instagram');
   const [urlInput, setUrlInput] = useState('');
   const [customLabel, setCustomLabel] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [editingId, setEditingId] = useState<string | null>(null);
 
   const selectedMeta = SOCIAL_PLATFORMS.find((p) => p.id === platform) ?? SOCIAL_PLATFORMS[0];
+
+  useEffect(() => {
+    if (!onPendingDraftChange) return;
+    if (urlInput.trim()) {
+      onPendingDraftChange({ platform, urlInput, customLabel });
+    } else {
+      onPendingDraftChange(null);
+    }
+  }, [platform, urlInput, customLabel, onPendingDraftChange]);
 
   const handleAdd = () => {
     setError(null);
@@ -75,7 +110,7 @@ export function SocialLinksEditor({ value, onChange, showShareToggle = false }: 
                 className="rounded-2xl border-2 border-[var(--border)] bg-[var(--bg)] p-3 transition-colors"
               >
                 <div className="flex items-center gap-2.5">
-                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[var(--muted)] text-[var(--fg)]">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border-2 border-[#171717] bg-[var(--accent)] text-[#171717]">
                     <SocialIcon platform={link.platform} className="h-4 w-4" />
                   </div>
                   <div className="min-w-0 flex-1">
@@ -84,13 +119,13 @@ export function SocialLinksEditor({ value, onChange, showShareToggle = false }: 
                       onClick={() => setEditingId(isEditing ? null : link.id)}
                       className="text-left w-full cursor-pointer"
                     >
-                      <p className="text-sm font-medium truncate">
+                      <p className="text-sm font-bold truncate">
                         {getPlatformLabel(link.platform, link.label)}
                       </p>
                       <p className="text-xs text-[var(--muted-fg)] truncate">{link.url}</p>
                     </button>
                   </div>
-                  <div className="flex items-center gap-1">
+                  <div className="flex items-center gap-0.5">
                     {showShareToggle && (
                       <Button
                         variant="ghost"
@@ -102,7 +137,7 @@ export function SocialLinksEditor({ value, onChange, showShareToggle = false }: 
                         {link.share === false ? (
                           <EyeOff className="h-3.5 w-3.5 text-[var(--muted-fg)]" />
                         ) : (
-                          <Eye className="h-3.5 w-3.5 text-lime-500" />
+                          <Eye className="h-3.5 w-3.5 text-lime-600" />
                         )}
                       </Button>
                     )}
@@ -198,11 +233,18 @@ export function SocialLinksEditor({ value, onChange, showShareToggle = false }: 
             placeholder="Custom label (e.g. Portfolio, Blog, Substack)"
           />
         )}
-        {error && <p className="text-xs text-red-500">{error}</p>}
-        <Button variant="secondary" size="sm" onClick={handleAdd}>
-          <Plus className="h-3.5 w-3.5" />
-          Add link
-        </Button>
+        {error && <p className="text-xs font-semibold text-red-600">{error}</p>}
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <Button type="button" size="sm" onClick={handleAdd}>
+            <Plus className="h-3.5 w-3.5" />
+            Add link
+          </Button>
+          {urlInput.trim() && (
+            <span className="text-[11px] font-medium text-[var(--muted-fg)]">
+              Will also be saved automatically when you submit
+            </span>
+          )}
+        </div>
       </div>
     </div>
   );

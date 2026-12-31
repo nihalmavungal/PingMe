@@ -6,6 +6,9 @@ import { profileSchema } from '@/schemas';
 export type ProfileInput = {
   fullName: string;
   avatar?: string;
+  avatarUrl?: string;
+  embedMiniAvatarInQr?: boolean;
+  qrAvatarThumbnail?: string;
   bio?: string;
   designation?: string;
   organisation?: string;
@@ -32,6 +35,9 @@ export async function saveProfile(
     id: PRIMARY_PROFILE_ID,
     fullName: input.fullName.trim(),
     avatar: input.avatar,
+    avatarUrl: input.avatarUrl?.trim() || undefined,
+    embedMiniAvatarInQr: Boolean(input.embedMiniAvatarInQr),
+    qrAvatarThumbnail: input.qrAvatarThumbnail || undefined,
     bio: input.bio?.trim() || undefined,
     designation: input.designation?.trim() || undefined,
     organisation: input.organisation?.trim() || undefined,

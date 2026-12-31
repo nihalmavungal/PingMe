@@ -1,17 +1,25 @@
-import { useRef, useState } from 'react';
-import { Camera, Trash2 } from 'lucide-react';
+import { useCallback, useRef, useState } from 'react';
+import { Camera, Link2, Sparkles, Trash2 } from 'lucide-react';
 import type { SharingPreferences, SocialLink } from '@/types';
 import { DEFAULT_SHARING_PREFERENCES } from '@/types';
-import { compressAvatarFile } from '@/lib/utils';
+import { compressAvatarDataUrlForQr, compressAvatarFile, isSafeUrl } from '@/lib/utils';
+import { extractGitHubAvatarUrl } from '@/lib/socialPlatforms';
 import { Button } from '@/components/ui/button';
 import { Input, Label, Textarea } from '@/components/ui/input';
 import { Switch } from '@/components/ui/switch';
 import { Avatar } from './Avatar';
-import { SocialLinksEditor } from './SocialLinksEditor';
+import {
+  buildSocialLinkFromDraft,
+  SocialLinksEditor,
+  type PendingSocialDraft,
+} from './SocialLinksEditor';
 
 export interface ProfileFormValues {
   fullName: string;
   avatar?: string;
+  avatarUrl?: string;
+  embedMiniAvatarInQr?: boolean;
+  qrAvatarThumbnail?: string;
   bio: string;
   designation: string;
   organisation: string;
@@ -39,8 +47,17 @@ export function ProfileForm({
   secondaryAction,
 }: ProfileFormProps) {
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const pendingDraftRef = useRef<PendingSocialDraft | null>(null);
+
   const [fullName, setFullName] = useState(initialValues?.fullName ?? '');
   const [avatar, setAvatar] = useState<string | undefined>(initialValues?.avatar);
+  const [avatarUrl, setAvatarUrl] = useState(initialValues?.avatarUrl ?? '');
+  const [embedMiniAvatarInQr, setEmbedMiniAvatarInQr] = useState(
+    Boolean(initialValues?.embedMiniAvatarInQr),
+  );
+  const [qrAvatarThumbnail, setQrAvatarThumbnail] = useState<string | undefined>(
+    initialValues?.qrAvatarThumbnail,
+  );
   const [bio, setBio] = useState(initialValues?.bio ?? '');
   const [designation, setDesignation] = useState(initialValues?.designation ?? '');
   const [organisation, setOrganisation] = useState(initialValues?.organisation ?? '');
@@ -49,11 +66,18 @@ export function ProfileForm({
   const [location, setLocation] = useState(initialValues?.location ?? '');
   const [website, setWebsite] = useState(initialValues?.website ?? '');
   const [socialLinks, setSocialLinks] = useState<SocialLink[]>(initialValues?.socialLinks ?? []);
-  const [prefs, setPrefs] = useState<SharingPreferences>(
-    initialValues?.sharingPreferences ?? { ...DEFAULT_SHARING_PREFERENCES },
-  );
+  const [prefs, setPrefs] = useState<SharingPreferences>({
+    ...DEFAULT_SHARING_PREFERENCES,
+    ...(initialValues?.sharingPreferences ?? {}),
+  });
   const [error, setError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
+
+  const handlePendingDraftChange = useCallback((draft: PendingSocialDraft | null) => {
+    pendingDraftRef.current = draft;
+  }, []);
+
+  const githubAvatarSuggestion = extractGitHubAvatarUrl(socialLinks);
 
   const handleAvatarChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -61,11 +85,21 @@ export function ProfileForm({
     try {
       const dataUrl = await compressAvatarFile(file, 320);
       setAvatar(dataUrl);
+      const mini = await compressAvatarDataUrlForQr(dataUrl, 48);
+      setQrAvatarThumbnail(mini);
       setError(null);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to load image.');
     } finally {
       e.target.value = '';
+    }
+  };
+
+  const handleToggleMiniQr = async (checked: boolean) => {
+    setEmbedMiniAvatarInQr(checked);
+    if (checked && avatar && !qrAvatarThumbnail) {
+      const mini = await compressAvatarDataUrlForQr(avatar, 48);
+      setQrAvatarThumbnail(mini);
     }
   };
 
@@ -86,16 +120,41 @@ export function ProfileForm({
       return;
     }
 
+    const cleanAvatarUrl = avatarUrl.trim();
+    if (cleanAvatarUrl && (!/^https:\/\//i.test(cleanAvatarUrl) || !isSafeUrl(cleanAvatarUrl))) {
+      setError('Shared photo URL must start with https://');
+      return;
+    }
+
     let normalizedWebsite = website.trim();
     if (normalizedWebsite && !/^(https?:|mailto:|tel:)/i.test(normalizedWebsite)) {
       normalizedWebsite = `https://${normalizedWebsite}`;
     }
 
+    // Automatically commit any link left typed in the SocialLinksEditor draft input
+    let finalLinks = [...socialLinks];
+    if (pendingDraftRef.current) {
+      const committed = buildSocialLinkFromDraft(pendingDraftRef.current);
+      if (committed) {
+        finalLinks = [...finalLinks, committed];
+        setSocialLinks(finalLinks);
+        pendingDraftRef.current = null;
+      }
+    }
+
     setSaving(true);
     try {
+      let thumb = qrAvatarThumbnail;
+      if (embedMiniAvatarInQr && avatar && !thumb) {
+        thumb = await compressAvatarDataUrlForQr(avatar, 48);
+      }
+
       await onSubmit({
         fullName: fullName.trim(),
         avatar,
+        avatarUrl: cleanAvatarUrl || undefined,
+        embedMiniAvatarInQr,
+        qrAvatarThumbnail: thumb,
         bio: bio.trim(),
         designation: designation.trim(),
         organisation: organisation.trim(),
@@ -103,7 +162,7 @@ export function ProfileForm({
         email: email.trim(),
         location: location.trim(),
         website: normalizedWebsite,
-        socialLinks,
+        socialLinks: finalLinks,
         sharingPreferences: prefs,
       });
     } catch (err) {
@@ -113,38 +172,103 @@ export function ProfileForm({
     }
   };
 
+  const previewAvatar = avatar || (avatarUrl.trim() ? avatarUrl.trim() : githubAvatarSuggestion);
+
   return (
     <form onSubmit={handleFormSubmit} className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center gap-4">
-        <Avatar src={avatar} name={fullName || 'You'} size="xl" />
-        <div className="space-y-1.5">
-          <div className="flex flex-wrap items-center gap-2">
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              onClick={() => fileInputRef.current?.click()}
-            >
-              <Camera className="h-3.5 w-3.5" />
-              {avatar ? 'Change photo' : 'Add photo'}
-            </Button>
-            {avatar && (
-              <Button type="button" variant="ghost" size="sm" onClick={() => setAvatar(undefined)}>
-                <Trash2 className="h-3.5 w-3.5 text-red-500" />
-                Remove
+      <div className="space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+          <Avatar src={previewAvatar} name={fullName || 'You'} size="xl" />
+          <div className="space-y-1.5 flex-1 min-w-0">
+            <div className="flex flex-wrap items-center gap-2">
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => fileInputRef.current?.click()}
+              >
+                <Camera className="h-3.5 w-3.5" />
+                {avatar ? 'Change photo' : 'Upload photo'}
               </Button>
+              {avatar && (
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => {
+                    setAvatar(undefined);
+                    setQrAvatarThumbnail(undefined);
+                    setEmbedMiniAvatarInQr(false);
+                  }}
+                >
+                  <Trash2 className="h-3.5 w-3.5 text-red-500" />
+                  Remove
+                </Button>
+              )}
+            </div>
+            <p className="text-xs text-[var(--muted-fg)]">
+              Want others to see your photo when scanning your QR? Add a public{' '}
+              <strong>https://</strong> photo URL below, link your GitHub account, or toggle mini QR
+              embedding.
+            </p>
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept="image/*"
+              className="hidden"
+              onChange={handleAvatarChange}
+            />
+          </div>
+        </div>
+
+        {/* Shareable Photo Options */}
+        <div className="rounded-2xl border-2 border-[var(--border)] bg-[var(--muted)]/40 p-3.5 space-y-3">
+          <div className="flex items-center justify-between gap-2">
+            <Label htmlFor="pf-avatar-url" className="flex items-center gap-1.5">
+              <Link2 className="h-3.5 w-3.5" />
+              Shared photo URL (optional)
+            </Label>
+            {showSharingControls && (
+              <ShareToggle
+                checked={prefs.avatar !== false}
+                onChange={() => togglePref('avatar')}
+                label="Share photo"
+              />
             )}
           </div>
-          <p className="text-xs text-[var(--muted-fg)]">
-            Stored only on this device. Excluded from shared QR codes by default to keep scanning fast.
-          </p>
-          <input
-            ref={fileInputRef}
-            type="file"
-            accept="image/*"
-            className="hidden"
-            onChange={handleAvatarChange}
+          <Input
+            id="pf-avatar-url"
+            type="url"
+            value={avatarUrl}
+            onChange={(e) => setAvatarUrl(e.target.value)}
+            placeholder="https://github.com/username.png"
           />
+          {githubAvatarSuggestion && avatarUrl !== githubAvatarSuggestion && (
+            <Button
+              type="button"
+              variant="lavender"
+              size="sm"
+              onClick={() => setAvatarUrl(githubAvatarSuggestion)}
+            >
+              <Sparkles className="h-3.5 w-3.5" />
+              Use my GitHub photo
+            </Button>
+          )}
+          {avatar && (
+            <div className="flex items-center justify-between gap-3 border-t border-[var(--border)]/20 pt-2.5">
+              <div className="min-w-0">
+                <p className="text-xs font-semibold">Embed mini photo inside QR</p>
+                <p className="text-[11px] text-[var(--muted-fg)]">
+                  Tiny 48×48 thumbnail for offline sharing. Makes QR denser — best if no photo URL is set.
+                </p>
+              </div>
+              <Switch
+                checked={embedMiniAvatarInQr}
+                onCheckedChange={handleToggleMiniQr}
+                aria-label="Embed mini photo inside QR"
+              />
+            </div>
+          )}
         </div>
       </div>
 
@@ -230,7 +354,7 @@ export function ProfileForm({
             type="tel"
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
-            placeholder="+1 555 019 2834"
+            placeholder="+91 98765 43210"
             className="mt-1.5"
           />
         </div>
@@ -267,7 +391,7 @@ export function ProfileForm({
             id="pf-location"
             value={location}
             onChange={(e) => setLocation(e.target.value)}
-            placeholder="Bengaluru, India"
+            placeholder="Munnar, Kerala"
             className="mt-1.5"
           />
         </div>
@@ -294,16 +418,16 @@ export function ProfileForm({
       </div>
 
       <div className="space-y-2.5">
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between gap-2">
           <div>
-            <Label className="text-sm font-medium text-[var(--fg)]">Social links</Label>
+            <Label className="text-sm font-bold text-[var(--fg)]">Social links</Label>
             <p className="text-xs text-[var(--muted-fg)]">
-              Add, edit, reorder, or toggle visibility for each link in your shared QR code.
+              Add Instagram, LinkedIn, GitHub, X, WhatsApp &amp; more. They appear on your shared card!
             </p>
           </div>
           {showSharingControls && (
             <ShareToggle
-              checked={prefs.socialLinks}
+              checked={prefs.socialLinks !== false}
               onChange={() => togglePref('socialLinks')}
               label="Share social links"
             />
@@ -313,11 +437,12 @@ export function ProfileForm({
           value={socialLinks}
           onChange={setSocialLinks}
           showShareToggle={showSharingControls}
+          onPendingDraftChange={handlePendingDraftChange}
         />
       </div>
 
       {error && (
-        <div className="rounded-xl border border-red-500/30 bg-red-500/10 px-3.5 py-2.5 text-sm text-red-600 dark:text-red-300">
+        <div className="rounded-2xl border-2 border-[var(--border)] bg-[var(--peach)] px-3.5 py-2.5 text-sm font-semibold text-[#171717]">
           {error}
         </div>
       )}
@@ -342,8 +467,10 @@ function ShareToggle({
   label: string;
 }) {
   return (
-    <div className="flex items-center gap-1.5">
-      <span className="text-[11px] text-[var(--muted-fg)]">{checked ? 'Shared' : 'Private'}</span>
+    <div className="flex items-center gap-1.5 shrink-0">
+      <span className="text-[11px] font-medium text-[var(--muted-fg)]">
+        {checked ? 'Shared' : 'Private'}
+      </span>
       <Switch checked={checked} onCheckedChange={onChange} aria-label={label} className="scale-75 origin-right" />
     </div>
   );

@@ -39,6 +39,7 @@ export const socialLinkSchema = z.object({
 });
 
 export const sharingPreferencesSchema = z.object({
+  avatar: z.boolean().optional().default(true),
   bio: z.boolean(),
   designation: z.boolean(),
   organisation: z.boolean(),
@@ -53,6 +54,9 @@ export const profileSchema = z.object({
   id: z.string().min(1).max(100),
   fullName: z.string().trim().min(1, 'Full name is required').max(100),
   avatar: z.string().max(400_000).optional(),
+  avatarUrl: safeUrlSchema.optional(),
+  embedMiniAvatarInQr: z.boolean().optional(),
+  qrAvatarThumbnail: z.string().max(2800).optional(),
   bio: z.string().trim().max(400).optional(),
   designation: z.string().trim().max(100).optional(),
   organisation: z.string().trim().max(120).optional(),
@@ -105,9 +109,23 @@ export const compactSocialTupleSchema = z
     message: 'Invalid or unsafe social link URL.',
   });
 
+export const isSafeAvatarValue = (val: string): boolean => {
+  if (val === '') return true;
+  if (/^data:image\/(jpeg|jpg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(val) && val.length <= 2800) {
+    return true;
+  }
+  return /^https:\/\//i.test(val) && isSafeUrl(val);
+};
+
 export const compactProfilePayloadSchema = z.object({
   v: z.literal(1),
   n: z.string().trim().min(1, 'Name is missing').max(100),
+  a: z
+    .string()
+    .trim()
+    .max(2800)
+    .refine(isSafeAvatarValue, { message: 'Invalid or unsafe avatar value' })
+    .optional(),
   b: z.string().trim().max(400).optional(),
   d: z.string().trim().max(100).optional(),
   o: z.string().trim().max(120).optional(),

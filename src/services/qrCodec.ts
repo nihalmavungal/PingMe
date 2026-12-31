@@ -8,7 +8,7 @@ import type {
   SocialLink,
 } from '@/types';
 import { DEFAULT_SHARING_PREFERENCES } from '@/types';
-import { PLATFORM_BY_CODE, PLATFORM_BY_ID } from '@/lib/socialPlatforms';
+import { extractGitHubAvatarUrl, PLATFORM_BY_CODE, PLATFORM_BY_ID } from '@/lib/socialPlatforms';
 import { createId, isSafeUrl } from '@/lib/utils';
 import { compactProfilePayloadSchema } from '@/schemas';
 
@@ -26,7 +26,18 @@ export interface QrSizeInfo {
 export function buildCompactPayload(
   profile: Pick<
     Profile,
-    'fullName' | 'bio' | 'designation' | 'organisation' | 'phone' | 'email' | 'location' | 'website' | 'socialLinks'
+    | 'fullName'
+    | 'avatarUrl'
+    | 'embedMiniAvatarInQr'
+    | 'qrAvatarThumbnail'
+    | 'bio'
+    | 'designation'
+    | 'organisation'
+    | 'phone'
+    | 'email'
+    | 'location'
+    | 'website'
+    | 'socialLinks'
   >,
   prefs: SharingPreferences = DEFAULT_SHARING_PREFERENCES,
 ): CompactProfilePayload {
@@ -34,6 +45,14 @@ export function buildCompactPayload(
     v: 1,
     n: profile.fullName.trim(),
   };
+
+  if (prefs.avatar !== false) {
+    if (profile.avatarUrl?.trim() && /^https:\/\//i.test(profile.avatarUrl.trim()) && isSafeUrl(profile.avatarUrl)) {
+      payload.a = profile.avatarUrl.trim();
+    } else if (profile.embedMiniAvatarInQr && profile.qrAvatarThumbnail && profile.qrAvatarThumbnail.length <= 2800) {
+      payload.a = profile.qrAvatarThumbnail;
+    }
+  }
 
   if (prefs.bio && profile.bio?.trim()) payload.b = profile.bio.trim();
   if (prefs.designation && profile.designation?.trim()) payload.d = profile.designation.trim();
@@ -45,7 +64,7 @@ export function buildCompactPayload(
     payload.w = profile.website.trim();
   }
 
-  if (prefs.socialLinks && Array.isArray(profile.socialLinks) && profile.socialLinks.length > 0) {
+  if (prefs.socialLinks !== false && Array.isArray(profile.socialLinks) && profile.socialLinks.length > 0) {
     const shareable = profile.socialLinks
       .filter((link) => link.share !== false && link.url.trim() && isSafeUrl(link.url))
       .map((link): CompactSocialTuple => {
@@ -174,9 +193,12 @@ export function decodeProfilePayload(encoded: string): DecodedProfile {
     };
   });
 
+  const resolvedAvatar = data.a || extractGitHubAvatarUrl(socialLinks);
+
   return {
     version: data.v,
     fullName: data.n,
+    avatar: resolvedAvatar,
     bio: data.b,
     designation: data.d,
     organisation: data.o,
@@ -226,6 +248,7 @@ function decodeSafeComponent(value: string): string {
 export function decodedProfileToConnectionDraft(decoded: DecodedProfile) {
   return {
     fullName: decoded.fullName,
+    avatar: decoded.avatar,
     bio: decoded.bio ?? '',
     designation: decoded.designation ?? '',
     organisation: decoded.organisation ?? '',
