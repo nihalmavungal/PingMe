@@ -40,12 +40,15 @@ export function OnboardingPage() {
           {/* Expressive headline with official tagline */}
           <div className="space-y-2 sm:space-y-2.5">
             <p className="font-display text-sm font-bold text-[var(--muted-fg)]">
-              Hey, Machaa! · ഇനി മറക്കണ്ട!
+              Ini marakkanda! · ഇനി മറക്കണ്ട!
             </p>
             <h1 className="font-display text-[32px] sm:text-4xl font-bold leading-[1.12] tracking-tight">
-              Ini{' '}
+              Meet people.
+              <br />
+              Remember
+              <br />
               <span className="relative inline-block">
-                <span className="relative z-10 px-1.5">marakkanda!</span>
+                <span className="relative z-10 px-1.5">connections.</span>
                 <span
                   aria-hidden="true"
                   className="absolute inset-x-0 bottom-0.5 h-3.5 rounded-full bg-[var(--accent)] -rotate-1"
@@ -54,8 +57,8 @@ export function OnboardingPage() {
             </h1>
 
             <p className="text-sm text-[var(--muted-fg)] leading-relaxed max-w-[290px] mx-auto">
-              Meet people. Remember connections. Share your profile offline &amp; keep track of
-              everyone you meet.
+              Good conversations deserve lasting connections. Share your profile offline &amp; keep
+              track of everyone you meet.
             </p>
           </div>
 

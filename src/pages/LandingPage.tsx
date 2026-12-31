@@ -86,12 +86,15 @@ export function LandingPage() {
             <div className="space-y-4">
               <div className="space-y-1.5">
                 <p className="font-display text-sm font-bold tracking-wide text-[var(--muted-fg)]">
-                  Hey, Machaa! · ഇനി മറക്കണ്ട!
+                  Ini marakkanda! · ഇനി മറക്കണ്ട!
                 </p>
                 <h1 className="font-display text-4xl sm:text-5xl font-bold leading-[1.08] tracking-tight">
-                  Ini{' '}
+                  Meet people.
+                  <br />
+                  Remember
+                  <br />
                   <span className="relative inline-block">
-                    <span className="relative z-10 px-1">marakkanda!</span>
+                    <span className="relative z-10 px-1">connections.</span>
                     <span
                       aria-hidden="true"
                       className="absolute inset-x-0 bottom-1 h-3.5 rounded-full bg-[var(--accent)] -rotate-1"
@@ -101,7 +104,6 @@ export function LandingPage() {
               </div>
 
               <p className="mx-auto max-w-md text-base text-[var(--muted-fg)] leading-relaxed">
-                <strong className="text-[var(--fg)]">Meet people. Remember connections.</strong>{' '}
                 A free, open-source, privacy-first networking app. Share your digital identity via
                 QR code and keep everyone you meet stored locally on your device.
               </p>
