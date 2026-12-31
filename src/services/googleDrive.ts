@@ -149,6 +149,10 @@ export function loadGoogleIdentityScript(): Promise<void> {
 // Keep OAuth access token strictly in memory (never written to IndexedDB/localStorage)
 let cachedToken: { value: string; clientId: string; expiresAt: number } | null = null;
 
+export function clearDriveAccessToken(): void {
+  cachedToken = null;
+}
+
 export async function requestDriveAccessToken(clientId: string): Promise<string> {
   if (cachedToken && cachedToken.clientId === clientId && cachedToken.expiresAt > Date.now() + 30_000) {
     return cachedToken.value;

@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import {
   Dialog,
   DialogContent,
@@ -31,26 +32,36 @@ export function ConfirmDialog({
   loading = false,
   onConfirm,
 }: ConfirmDialogProps) {
+  const [busy, setBusy] = useState(false);
+  const isWorking = loading || busy;
+
+  const handleConfirm = async () => {
+    setBusy(true);
+    try {
+      await onConfirm();
+    } finally {
+      setBusy(false);
+      onOpenChange(false);
+    }
+  };
+
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
+    <Dialog open={open} onOpenChange={(next) => (!isWorking ? onOpenChange(next) : undefined)}>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
           <DialogTitle>{title}</DialogTitle>
           <DialogDescription>{description}</DialogDescription>
         </DialogHeader>
         <DialogFooter>
-          <Button variant="outline" onClick={() => onOpenChange(false)} disabled={loading}>
+          <Button variant="outline" onClick={() => onOpenChange(false)} disabled={isWorking}>
             {cancelLabel}
           </Button>
           <Button
             variant={destructive ? 'destructive' : 'default'}
-            disabled={loading}
-            onClick={async () => {
-              await onConfirm();
-              onOpenChange(false);
-            }}
+            disabled={isWorking}
+            onClick={handleConfirm}
           >
-            {loading ? 'Working...' : confirmLabel}
+            {isWorking ? 'Working...' : confirmLabel}
           </Button>
         </DialogFooter>
       </DialogContent>

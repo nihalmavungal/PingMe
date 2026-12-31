@@ -1,4 +1,12 @@
-import { db, ensureSettings, PRIMARY_PROFILE_ID, PRIMARY_SETTINGS_ID, CURRENT_DB_VERSION, type PingMeDatabase } from './database';
+import {
+  db,
+  createDefaultSettings,
+  ensureSettings,
+  PRIMARY_PROFILE_ID,
+  PRIMARY_SETTINGS_ID,
+  CURRENT_DB_VERSION,
+  type PingMeDatabase,
+} from './database';
 import type { BackupData, Connection, NetworkingEvent } from '@/types';
 import { backupSchema } from '@/schemas';
 import { mergeConnectionData } from '@/services/duplicates';
@@ -222,7 +230,7 @@ export async function wipeAllLocalData(database: PingMeDatabase = db): Promise<v
         database.events.clear(),
         database.settings.clear(),
       ]);
-      await ensureSettings(database);
+      await database.settings.put(createDefaultSettings());
     },
   );
 }

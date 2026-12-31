@@ -1,5 +1,4 @@
 import { useCallback, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
 import { Camera, CloudUpload, FolderOpen, Link2, Loader2, Sparkles, Trash2 } from 'lucide-react';
 import type { SharingPreferences, SocialLink } from '@/types';
 import { DEFAULT_SHARING_PREFERENCES } from '@/types';
@@ -615,16 +614,8 @@ export function ProfileForm({
               paste it into <strong>Shared photo URL</strong>. PingMe auto-converts it!
             </p>
             <p>
-              <strong className="text-[var(--fg)]">Want one-tap upload?</strong> Add a free Google
-              OAuth Client ID in{' '}
-              <Link
-                to="/settings"
-                onClick={() => setDriveSetupOpen(false)}
-                className="font-semibold text-[var(--fg)] underline underline-offset-4"
-              >
-                Settings → Google Drive
-              </Link>{' '}
-              (or set <code>VITE_GOOGLE_CLIENT_ID</code> when building).
+              <strong className="text-[var(--fg)]">Want one-tap upload?</strong> This deployment
+              needs <code>VITE_GOOGLE_CLIENT_ID</code> set when building the app.
             </p>
           </div>
           <div className="flex justify-end">

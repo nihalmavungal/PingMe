@@ -1,5 +1,6 @@
 import { db, ensureSettings, PRIMARY_SETTINGS_ID, type PingMeDatabase } from './database';
 import type { AppSettings, ThemeMode } from '@/types';
+import { applyThemeToDocument } from '@/hooks/useTheme';
 
 export async function getSettings(database: PingMeDatabase = db): Promise<AppSettings> {
   return ensureSettings(database);
@@ -16,7 +17,9 @@ export async function updateSettings(
 }
 
 export async function setTheme(theme: ThemeMode, database: PingMeDatabase = db): Promise<void> {
-  await updateSettings({ theme }, database);
+  const resolved: 'light' | 'dark' = theme === 'dark' ? 'dark' : 'light';
+  applyThemeToDocument(resolved);
+  await updateSettings({ theme: resolved }, database);
 }
 
 export async function markOnboardingCompleted(database: PingMeDatabase = db): Promise<void> {

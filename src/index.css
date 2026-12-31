@@ -50,6 +50,7 @@
   color-scheme: light;
 }
 
+html.dark,
 .dark {
   --bg: #171714;
   --fg: #FAF6ED;
