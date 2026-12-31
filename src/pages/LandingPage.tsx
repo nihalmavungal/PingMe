@@ -10,7 +10,7 @@ import {
   Users,
 } from 'lucide-react';
 import { useProfile, useSettings } from '@/hooks/useAppData';
-import { MeetIllustration, PingMeWordmark } from '@/components/common/Doodles';
+import { MachaaWordmark, MeetIllustration } from '@/components/common/Doodles';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 
@@ -58,8 +58,8 @@ export function LandingPage() {
       <header className="border-b-2 border-[var(--border)] bg-[var(--card)]">
         <div className="mx-auto flex max-w-4xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <Link to="/" className="flex items-center gap-2.5 shrink-0">
-            <img src="./favicon.svg" alt="PingMe logo" className="h-8 w-8 rounded-xl" />
-            <PingMeWordmark size="sm" />
+            <img src="./favicon.svg" alt="machaa! logo" className="h-8 w-8 rounded-xl" />
+            <MachaaWordmark size="sm" />
           </Link>
 
           <div className="flex items-center gap-3">
@@ -82,22 +82,26 @@ export function LandingPage() {
         <section className="mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-20">
           <div className="grid items-center gap-10 md:grid-cols-[1.1fr_0.9fr]">
             <div className="space-y-5 text-center md:text-left">
-              <h1 className="font-display text-4xl sm:text-5xl font-bold leading-[1.08] tracking-tight">
-                Meet people.
-                <br />
-                Remember{' '}
-                <span className="relative inline-block">
-                  <span className="relative z-10 px-1">connections.</span>
-                  <span
-                    aria-hidden="true"
-                    className="absolute inset-x-0 bottom-1 h-3.5 rounded-full bg-[var(--accent)] -rotate-1"
-                  />
-                </span>
-              </h1>
+              <div className="space-y-1.5">
+                <p className="font-display text-sm font-bold tracking-wide text-[var(--muted-fg)]">
+                  Hey, Machaa! · ഇനി മറക്കണ്ട!
+                </p>
+                <h1 className="font-display text-4xl sm:text-5xl font-bold leading-[1.08] tracking-tight">
+                  Ini{' '}
+                  <span className="relative inline-block">
+                    <span className="relative z-10 px-1">marakkanda!</span>
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-x-0 bottom-1 h-3.5 rounded-full bg-[var(--accent)] -rotate-1"
+                    />
+                  </span>
+                </h1>
+              </div>
 
               <p className="mx-auto md:mx-0 max-w-md text-base text-[var(--muted-fg)] leading-relaxed">
+                <strong className="text-[var(--fg)]">Meet people. Remember connections.</strong>{' '}
                 A free, open-source, privacy-first networking app. Share your digital identity via
-                QR code and remember everyone you meet — all stored locally on your device.
+                QR code and keep everyone you meet stored locally on your device.
               </p>
 
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center md:justify-start gap-3 pt-1">
@@ -150,7 +154,7 @@ export function LandingPage() {
               <div className="space-y-1 flex-1 min-w-0">
                 <h2 className="font-display text-lg font-bold">Optional Google Drive access</h2>
                 <p className="text-sm leading-relaxed text-[#171717]/85">
-                  PingMe has no backend server. Google sign-in is only requested inside your profile
+                  Machaa has no backend server. Google sign-in is only requested inside your profile
                   if you choose to upload or pick a photo in your own Drive (minimal{' '}
                   <code className="font-mono text-xs">drive.file</code> scope, tokens stay in memory
                   only).
@@ -175,7 +179,10 @@ export function LandingPage() {
       {/* Minimal Footer */}
       <footer className="border-t-2 border-[var(--border)] bg-[var(--card)]">
         <div className="mx-auto flex max-w-4xl flex-col sm:flex-row items-center justify-between gap-3 px-4 py-5 sm:px-6 text-xs font-medium text-[var(--muted-fg)]">
-          <span className="font-display text-sm font-bold text-[var(--fg)]">PingMe</span>
+          <div className="flex items-center gap-2">
+            <MachaaWordmark size="sm" />
+            <span>— Ini marakkanda!</span>
+          </div>
           <div className="flex items-center gap-4">
             <Link to="/privacy" className="hover:text-[var(--fg)] hover:underline underline-offset-4">
               Privacy Policy

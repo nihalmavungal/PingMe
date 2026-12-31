@@ -66,8 +66,8 @@ export function HomePage() {
     if (navigator.share) {
       try {
         await navigator.share({
-          title: `${profile?.fullName ?? 'My'} PingMe Profile`,
-          text: 'Connect with me on PingMe',
+          title: `${profile?.fullName ?? 'My'} Machaa Profile`,
+          text: 'Connect with me on machaa!',
           url: shareData.url,
         });
         return;
@@ -89,8 +89,8 @@ export function HomePage() {
     const created = await createConnection(values);
     setAddOpen(false);
     toast({
-      title: 'Connection saved!',
-      description: `${created.fullName} added to your directory.`,
+      title: 'Ini marakkanda!',
+      description: `${created.fullName} added to your connections.`,
       variant: 'success',
     });
     navigate(`/connections/${created.id}`);
@@ -102,7 +102,7 @@ export function HomePage() {
       <div className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-2">
           <h1 className="font-display text-3xl sm:text-4xl font-bold tracking-tight">
-            Hey {firstName}!
+            {profile?.fullName ? `Hey, ${firstName}!` : 'Hey, Machaa!'}
           </h1>
           <span className="text-2xl sm:text-3xl" role="img" aria-label="wave">
             👋
@@ -280,13 +280,13 @@ export function HomePage() {
 
         {recentConnections.length === 0 ? (
           <div className="rounded-3xl border-2 border-dashed border-[var(--border)] bg-[var(--card)] px-5 py-6 text-center space-y-2">
-            <p className="font-display text-base font-bold">No connections yet!</p>
+            <p className="font-display text-base font-bold">Machaanmaar evide?</p>
             <p className="text-xs text-[var(--muted-fg)]">
-              Scan someone’s QR code or tap Add contact to start your circle.
+              Scan someone’s QR code or add a contact to start your circle.
             </p>
             <Button size="sm" onClick={() => setAddOpen(true)} className="mt-1">
               <Plus className="h-3.5 w-3.5" />
-              Add first person
+              Puthiya machaa?
             </Button>
           </div>
         ) : (
@@ -319,11 +319,11 @@ export function HomePage() {
       <Dialog open={addOpen} onOpenChange={setAddOpen}>
         <DialogContent className="sm:max-w-xl">
           <DialogHeader>
-            <DialogTitle>Add a new connection</DialogTitle>
+            <DialogTitle>Puthiya machaa?</DialogTitle>
             <DialogDescription>
               {activeEvent
                 ? `Will automatically link to ${activeEvent.name}.`
-                : 'Save a contact directly to your local directory.'}
+                : 'Add a new connection directly to your local directory.'}
             </DialogDescription>
           </DialogHeader>
           <ContactForm

@@ -31,7 +31,7 @@ export function QuickQrModal({ open, onOpenChange }: QuickQrModalProps) {
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-sm">
         <DialogHeader>
-          <DialogTitle>Your PingMe QR</DialogTitle>
+          <DialogTitle>Your machaa! QR</DialogTitle>
           <DialogDescription>
             Have someone scan this with their camera to open your profile and exchange details.
           </DialogDescription>

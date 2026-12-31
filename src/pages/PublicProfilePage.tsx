@@ -28,7 +28,7 @@ import { Avatar } from '@/components/common/Avatar';
 import { SocialIcon } from '@/components/common/SocialIcon';
 import { EventPickerField } from '@/components/common/EventPickerField';
 import { DuplicateDialog } from '@/components/common/DuplicateDialog';
-import { LimeStrokes, PingMeWordmark } from '@/components/common/Doodles';
+import { LimeStrokes, MachaaWordmark } from '@/components/common/Doodles';
 import { ReturnExchangeModal } from '@/components/qr/ReturnExchangeModal';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -102,7 +102,7 @@ export function PublicProfilePage() {
             <h1 className="font-display text-xl font-bold">Invalid profile link</h1>
             <p className="text-sm text-[var(--muted-fg)]">{decodedResult.error}</p>
             <Button asChild variant="outline">
-              <Link to="/">Go to PingMe</Link>
+              <Link to="/">Go to machaa!</Link>
             </Button>
           </CardContent>
         </Card>
@@ -177,7 +177,7 @@ export function PublicProfilePage() {
       const created = await createConnection(connectionData);
       setSaveSheetOpen(false);
       toast({
-        title: 'Saved to PingMe!',
+        title: 'Ini marakkanda!',
         description: `${created.fullName} added to your connections.`,
         variant: 'success',
       });
@@ -203,7 +203,7 @@ export function PublicProfilePage() {
     setDuplicateMatches([]);
     setPendingPayload(null);
     setSaveSheetOpen(false);
-    toast({ title: 'Saved to PingMe!', description: `Added ${created.fullName}.`, variant: 'success' });
+    toast({ title: 'Ini marakkanda!', description: `Added ${created.fullName}.`, variant: 'success' });
     navigate(`/connections/${created.id}`);
   };
 
@@ -242,13 +242,13 @@ export function PublicProfilePage() {
             <Button size="lg" variant="lavender" className="w-full" asChild>
               <Link to={`/connections/${existingMatch.id}`}>
                 <CheckCircle2 className="h-4.5 w-4.5" />
-                Saved in PingMe · View
+                Saved in Machaa · View
               </Link>
             </Button>
           ) : (
             <Button size="lg" className="w-full" onClick={openSaveSheet}>
               <UserPlus className="h-4.5 w-4.5" />
-              Save to PingMe
+              Save to machaa!
             </Button>
           )}
 
@@ -377,7 +377,7 @@ export function PublicProfilePage() {
             Decoded locally · Zero server
           </Badge>
           <Link to="/" className="pt-1 hover:opacity-80 transition-opacity">
-            <PingMeWordmark size="sm" />
+            <MachaaWordmark size="sm" />
           </Link>
         </div>
       </div>

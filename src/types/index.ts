@@ -157,7 +157,7 @@ export interface DecodedProfile {
 }
 
 export interface BackupData {
-  app: 'PingMe';
+  app: 'Machaa' | 'PingMe' | 'MetYou';
   version: 1;
   exportedAt: string;
   profile: Profile | null;

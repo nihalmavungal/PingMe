@@ -72,7 +72,7 @@ export function SettingsPage() {
     const payload = await createBackupPayload();
     const dateStamp = new Date().toISOString().slice(0, 10);
     downloadTextFile(
-      `pingme-backup-${dateStamp}.json`,
+      `machaa-backup-${dateStamp}.json`,
       JSON.stringify(payload, null, 2),
       'application/json',
     );
@@ -90,7 +90,7 @@ export function SettingsPage() {
     }
     const csv = exportConnectionsToCsv(connections, events);
     const dateStamp = new Date().toISOString().slice(0, 10);
-    downloadTextFile(`pingme-connections-${dateStamp}.csv`, csv, 'text/csv;charset=utf-8');
+    downloadTextFile(`machaa-connections-${dateStamp}.csv`, csv, 'text/csv;charset=utf-8');
     toast({ title: 'CSV exported', variant: 'success' });
   };
 
@@ -101,7 +101,7 @@ export function SettingsPage() {
     }
     const vcf = generateMultipleVCards(connections);
     const dateStamp = new Date().toISOString().slice(0, 10);
-    downloadTextFile(`pingme-connections-${dateStamp}.vcf`, vcf, 'text/vcard;charset=utf-8');
+    downloadTextFile(`machaa-connections-${dateStamp}.vcf`, vcf, 'text/vcard;charset=utf-8');
     toast({ title: 'vCard bundle exported', variant: 'success' });
   };
 
@@ -202,19 +202,19 @@ export function SettingsPage() {
             </Badge>
           </div>
           <CardDescription>
-            Install PingMe on your home screen for fast, offline access at conferences and meetups.
+            Install machaa! on your home screen for fast, offline access at conferences and meetups.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-3">
           {isInstalled ? (
             <div className="flex items-center gap-2 text-sm text-lime-600 dark:text-lime-400">
               <CheckCircle2 className="h-4 w-4" />
-              PingMe is installed as a standalone app.
+              machaa! is installed as a standalone app.
             </div>
           ) : canInstall ? (
             <Button onClick={promptInstall}>
               <Smartphone className="h-4 w-4" />
-              Install PingMe
+              Install machaa!
             </Button>
           ) : (
             <p className="text-xs text-[var(--muted-fg)] leading-relaxed">
@@ -226,7 +226,7 @@ export function SettingsPage() {
           <p className="text-xs text-[var(--muted-fg)] leading-relaxed border-t border-[var(--border)]/20 pt-3">
             Once loaded and cached, profile editing, QR generation, scanning, and connections work
             completely offline. Note: another person opening your shared link for the first time on
-            their own phone may need internet access to load the PingMe web app.
+            their own phone may need internet access to load machaa!.
           </p>
         </CardContent>
       </Card>
@@ -244,7 +244,8 @@ export function SettingsPage() {
             </Badge>
           </div>
           <CardDescription>
-            Since PingMe has no cloud database, regular local backups protect your network.
+            Marannu pokalle! Since Machaa has no cloud database, regular local backups protect your
+            network.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
@@ -303,7 +304,7 @@ export function SettingsPage() {
             Anyone with the QR code or link can read the fields you marked as shareable.
           </p>
           <p>
-            • PingMe is open-source software licensed under AGPL-3.0 with zero analytics or
+            • machaa! is open-source software licensed under AGPL-3.0 with zero analytics or
             tracking.{' '}
             <Link to="/privacy" className="font-semibold text-[var(--fg)] underline underline-offset-4">
               Read full Privacy Policy

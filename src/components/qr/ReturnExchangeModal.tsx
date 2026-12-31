@@ -43,7 +43,7 @@ export function ReturnExchangeModal({
     await markOnboardingCompleted();
     setEditing(false);
     toast({
-      title: 'Your PingMe profile is ready!',
+      title: 'Your machaa! profile is ready!',
       description: `Show this QR code to ${recipientName}.`,
       variant: 'success',
     });
@@ -67,8 +67,8 @@ export function ReturnExchangeModal({
           </DialogTitle>
           <DialogDescription>
             {needsProfile
-              ? `Set up your PingMe profile once so you can share it with ${recipientName} and everyone you meet next.`
-              : `Ask ${recipientName} to scan this with PingMe to save your profile right away.`}
+              ? `Set up your machaa! profile once so you can share it with ${recipientName} and everyone you meet next.`
+              : `Ask ${recipientName} to scan this with machaa! to save your profile right away.`}
           </DialogDescription>
         </DialogHeader>
 

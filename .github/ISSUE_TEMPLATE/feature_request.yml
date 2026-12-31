@@ -1,5 +1,5 @@
 name: Feature Request
-description: Suggest a privacy-first improvement for PingMe
+description: Suggest a privacy-first improvement for machaa!
 labels: ["enhancement"]
 body:
   - type: textarea
@@ -12,6 +12,6 @@ body:
     id: proposal
     attributes:
       label: Proposed solution
-      description: Remember PingMe operates without a backend, accounts, or analytics.
+      description: Remember machaa! operates without a backend, accounts, or analytics.
     validations:
       required: true

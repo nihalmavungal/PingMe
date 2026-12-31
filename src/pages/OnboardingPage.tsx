@@ -4,7 +4,7 @@ import { ArrowRight } from 'lucide-react';
 import { saveProfile } from '@/db/profileService';
 import { markOnboardingCompleted } from '@/db/settingsService';
 import { ProfileForm, type ProfileFormValues } from '@/components/common/ProfileForm';
-import { MeetIllustration, PingMeWordmark } from '@/components/common/Doodles';
+import { MeetIllustration, MachaaWordmark } from '@/components/common/Doodles';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { useToast } from '@/components/ui/toast';
@@ -18,8 +18,8 @@ export function OnboardingPage() {
     await saveProfile(values);
     await markOnboardingCompleted();
     toast({
-      title: 'Welcome to PingMe!',
-      description: 'Your PingMe profile is saved on this device.',
+      title: 'Hey, Machaa!',
+      description: 'Your Machaa profile is saved on this device.',
       variant: 'success',
     });
     navigate('/dashboard', { replace: true });
@@ -31,24 +31,21 @@ export function OnboardingPage() {
         <div className="w-full max-w-sm flex flex-col items-center text-center gap-4 sm:gap-6">
           {/* Playful wordmark */}
           <div className="pt-1">
-            <PingMeWordmark size="lg" />
+            <MachaaWordmark size="lg" />
           </div>
 
           {/* Hand-drawn meeting illustration */}
           <MeetIllustration className="max-w-[240px] sm:max-w-[290px]" />
 
-          {/* Expressive headline matching reference */}
-          <div className="space-y-2.5 sm:space-y-3">
-            <h1 className="font-display text-[29px] sm:text-4xl font-bold leading-[1.12] tracking-tight">
-              Meet people.
-              <br />
-              Remember{' '}
+          {/* Expressive headline with official tagline */}
+          <div className="space-y-2 sm:space-y-2.5">
+            <p className="font-display text-sm font-bold text-[var(--muted-fg)]">
+              Hey, Machaa! · ഇനി മറക്കണ്ട!
+            </p>
+            <h1 className="font-display text-[32px] sm:text-4xl font-bold leading-[1.12] tracking-tight">
+              Ini{' '}
               <span className="relative inline-block">
-                <span
-                  className="relative z-10 px-1.5"
-                >
-                  connections.
-                </span>
+                <span className="relative z-10 px-1.5">marakkanda!</span>
                 <span
                   aria-hidden="true"
                   className="absolute inset-x-0 bottom-0.5 h-3.5 rounded-full bg-[var(--accent)] -rotate-1"
@@ -57,8 +54,8 @@ export function OnboardingPage() {
             </h1>
 
             <p className="text-sm text-[var(--muted-fg)] leading-relaxed max-w-[290px] mx-auto">
-              Good conversations deserve lasting connections. Share your profile offline &amp; keep track
-              of everyone you meet.
+              Meet people. Remember connections. Share your profile offline &amp; keep track of
+              everyone you meet.
             </p>
           </div>
 
@@ -90,8 +87,8 @@ export function OnboardingPage() {
       <div className="mx-auto max-w-2xl space-y-5">
         <div className="flex flex-col items-center sm:items-start gap-2 text-center sm:text-left">
           <div className="flex items-center gap-2.5">
-            <img src="./favicon.svg" alt="PingMe" className="h-8 w-8 rounded-xl" />
-            <PingMeWordmark size="sm" />
+            <img src="./favicon.svg" alt="machaa!" className="h-8 w-8 rounded-xl" />
+            <MachaaWordmark size="sm" />
           </div>
           <h1 className="font-display text-3xl font-bold tracking-tight pt-1">
             Make your profile!

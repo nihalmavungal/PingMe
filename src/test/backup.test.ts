@@ -34,8 +34,13 @@ describe('backup and restore', () => {
     const json = JSON.stringify(payload);
     const parsed = parseAndValidateBackup(json);
 
-    expect(parsed.app).toBe('PingMe');
+    expect(parsed.app).toBe('Machaa');
     expect(parsed.connections).toHaveLength(1);
+
+    const legacyParsed = parseAndValidateBackup(
+      JSON.stringify({ ...payload, app: 'PingMe' }),
+    );
+    expect(legacyParsed.app).toBe('PingMe');
 
     const result = await restoreBackup(parsed, 'replace', dbB);
     expect(result.profileUpdated).toBe(true);

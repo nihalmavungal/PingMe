@@ -154,7 +154,7 @@ export const settingsSchema = z.object({
 });
 
 export const backupSchema = z.object({
-  app: z.literal('PingMe'),
+  app: z.enum(['Machaa', 'PingMe', 'MetYou']),
   version: z.literal(1),
   exportedAt: z.string(),
   profile: profileSchema.nullable(),

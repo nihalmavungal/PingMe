@@ -396,7 +396,7 @@ export function ProfileForm({
           />
           <p className="text-[11px] text-[var(--muted-fg)]">
             Tip: Or upload manually to Google Drive → Share → <em>Anyone with the link</em> → paste
-            the link above. PingMe converts it automatically!
+            the link above. machaa! converts it automatically!
           </p>
           {avatar && (
             <div className="flex items-center justify-between gap-3 border-t border-[var(--border)]/20 pt-2.5">
@@ -632,13 +632,13 @@ export function ProfileForm({
           <DialogHeader>
             <DialogTitle>Pick a photo from Drive</DialogTitle>
             <DialogDescription>
-              Showing images previously uploaded to your Drive through PingMe.
+              Showing images previously uploaded to your Drive through machaa!.
             </DialogDescription>
           </DialogHeader>
           {drivePhotos.length === 0 ? (
             <div className="py-6 text-center space-y-3">
               <p className="text-sm text-[var(--muted-fg)]">
-                No PingMe photos found in your Google Drive yet.
+                No machaa! photos found in your Google Drive yet.
               </p>
               <Button
                 type="button"

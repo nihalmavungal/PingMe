@@ -15,7 +15,7 @@ import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { OfflineBanner } from './OfflineBanner';
 import { QuickQrModal } from '@/components/qr/QuickQrModal';
-import { PingMeWordmark } from '@/components/common/Doodles';
+import { MachaaWordmark } from '@/components/common/Doodles';
 
 const NAV_ITEMS = [
   { to: '/dashboard', label: 'Home', icon: Home, end: true },
@@ -40,12 +40,12 @@ export function AppShell() {
       >
         <div className="flex h-20 items-center justify-between px-4 border-b-2 border-[var(--border)]">
           <Link to="/" className="flex items-center gap-2.5 min-w-0">
-            <img src="./favicon.svg" alt="PingMe" className="h-9 w-9 shrink-0 rounded-xl" />
+            <img src="./favicon.svg" alt="machaa!" className="h-9 w-9 shrink-0 rounded-xl" />
             {!collapsed && (
               <div className="min-w-0">
-                <PingMeWordmark size="sm" />
+                <MachaaWordmark size="sm" />
                 <p className="text-[11px] font-medium text-[var(--muted-fg)] truncate -mt-0.5">
-                  Meet &amp; remember
+                  Ini marakkanda!
                 </p>
               </div>
             )}

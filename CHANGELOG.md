@@ -1,6 +1,15 @@
 # Changelog
 
-All notable changes to **PingMe** are documented in this file.
+All notable changes to **machaa!** are documented in this file.
+
+## [1.1.0] - 2027-01-01
+
+### Changed
+- Rebranded application to **machaa! — Ini marakkanda! (ഇനി മറക്കണ്ട!)**.
+- Added playful Manglish microcopy while keeping primary navigation and instructions in English.
+- Preserved existing IndexedDB records (`PingMeDB`), QR payload format (`#/p/...`), and legacy backup compatibility (`Machaa`, `PingMe`, `MetYou`).
+- Updated landing page with custom hero artwork, minimal layout, and clear Google Drive transparency note.
+- Added direct **Save to machaa!** flow on public profile pages, Light/Dark appearance selector, inline `+ New event` creation with dates, and full-width mobile bottom sheets.
 
 ## [1.0.0] - 2026-12-31
 

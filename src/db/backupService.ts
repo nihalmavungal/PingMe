@@ -34,7 +34,7 @@ export async function createBackupPayload(database: PingMeDatabase = db): Promis
   await database.settings.update(PRIMARY_SETTINGS_ID, { lastBackupAt: exportedAt });
 
   return {
-    app: 'PingMe',
+    app: 'Machaa',
     version: 1,
     exportedAt,
     profile: profile ?? null,

@@ -1,4 +1,4 @@
-name: Deploy PingMe to GitHub Pages
+name: Deploy machaa! to GitHub Pages
 
 on:
   push:

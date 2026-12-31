@@ -15,9 +15,9 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'],
       manifest: {
-        name: 'PingMe — Personal Networking',
-        short_name: 'PingMe',
-        description: 'Meet people. Remember connections. Privacy-first, offline-capable personal networking platform and connection manager.',
+        name: 'machaa! — Ini marakkanda!',
+        short_name: 'machaa!',
+        description: 'Ini marakkanda! Meet people. Remember connections. Privacy-first, offline-capable personal networking app.',
         theme_color: '#FAF6ED',
         background_color: '#FAF6ED',
         display: 'standalone',

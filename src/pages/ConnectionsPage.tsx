@@ -100,7 +100,7 @@ export function ConnectionsPage() {
     }
     const created = await createConnection(values);
     setAddOpen(false);
-    toast({ title: 'Connection added!', description: `${created.fullName} saved.`, variant: 'success' });
+    toast({ title: 'Ini marakkanda!', description: `${created.fullName} added to your connections.`, variant: 'success' });
     navigate(`/connections/${created.id}`);
   };
 
@@ -120,7 +120,7 @@ export function ConnectionsPage() {
     setDuplicateMatches([]);
     setPendingValues(null);
     setAddOpen(false);
-    toast({ title: 'Connection saved!', description: `Added ${created.fullName}.`, variant: 'success' });
+    toast({ title: 'Ini marakkanda!', description: `Added ${created.fullName}.`, variant: 'success' });
     navigate(`/connections/${created.id}`);
   };
 
@@ -239,7 +239,7 @@ export function ConnectionsPage() {
         <Input
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search people..."
+          placeholder="Aareya nokkunne?"
           className="pl-11 h-12 rounded-full"
         />
       </div>
@@ -337,7 +337,7 @@ export function ConnectionsPage() {
       ) : filtered.length === 0 ? (
         <EmptyState
           icon={Users}
-          title={connections.length === 0 ? 'No connections yet!' : 'No matches found'}
+          title={connections.length === 0 ? 'Machaanmaar evide?' : 'No matches found'}
           description={
             connections.length === 0
               ? 'Scan a friend’s QR code, import a .vcf file, or tap + to add someone manually.'
@@ -419,11 +419,11 @@ export function ConnectionsPage() {
       <Dialog open={addOpen} onOpenChange={setAddOpen}>
         <DialogContent className="sm:max-w-xl">
           <DialogHeader>
-            <DialogTitle>Add connection</DialogTitle>
+            <DialogTitle>Puthiya machaa?</DialogTitle>
             <DialogDescription>
               {activeEvent
                 ? `Automatically linked to ${activeEvent.name}.`
-                : 'Saved privately on this device.'}
+                : 'Add a new connection privately on this device.'}
             </DialogDescription>
           </DialogHeader>
           <ContactForm

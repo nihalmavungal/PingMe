@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { ArrowLeft, ShieldCheck } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { PingMeWordmark } from '@/components/common/Doodles';
+import { MachaaWordmark } from '@/components/common/Doodles';
 
 export function PrivacyPage() {
   return (
@@ -12,10 +12,10 @@ export function PrivacyPage() {
           <Button variant="outline" size="sm" asChild>
             <Link to="/">
               <ArrowLeft className="h-4 w-4" />
-              Back to PingMe
+              Back to machaa!
             </Link>
           </Button>
-          <PingMeWordmark size="sm" />
+          <MachaaWordmark size="sm" />
         </div>
 
         <div className="space-y-1">
@@ -34,16 +34,16 @@ export function PrivacyPage() {
             <section className="space-y-1.5">
               <h2 className="font-display text-lg font-bold">1. No Central Server or Tracking</h2>
               <p className="text-[var(--muted-fg)]">
-                PingMe operates completely inside your web browser. We do not operate a backend
+                machaa! operates completely inside your web browser. We do not operate a backend
                 database, do not require accounts, do not run analytics or ads, and do not transmit
-                your profile, contacts, events, or notes to PingMe servers.
+                your profile, contacts, events, or notes to Machaa servers.
               </p>
             </section>
 
             <section className="space-y-1.5">
               <h2 className="font-display text-lg font-bold">2. Local Device Storage</h2>
               <p className="text-[var(--muted-fg)]">
-                All data you create in PingMe is stored locally on your device using IndexedDB. You
+                All data you create in machaa! is stored locally on your device using IndexedDB. You
                 can export backups or permanently delete all local data at any time from Settings.
               </p>
             </section>
@@ -51,7 +51,7 @@ export function PrivacyPage() {
             <section className="space-y-1.5">
               <h2 className="font-display text-lg font-bold">3. QR Code Sharing</h2>
               <p className="text-[var(--muted-fg)]">
-                When you share your PingMe QR code, only the fields you toggle as shareable are
+                When you share your Machaa QR code, only the fields you toggle as shareable are
                 compressed using <code>lz-string</code> and embedded inside the URL fragment
                 (<code>#</code>). Compression is not encryption: anyone who possesses your QR code
                 or link can read the fields you chose to share.
@@ -63,26 +63,26 @@ export function PrivacyPage() {
                 4. Optional Google Drive Photo Storage
               </h2>
               <p className="text-[var(--muted-fg)]">
-                PingMe optionally allows you to upload or select your own profile picture using your
+                machaa! optionally allows you to upload or select your own profile picture using your
                 own Google Drive account via Google OAuth (<code>drive.file</code> scope):
               </p>
               <ul className="list-disc pl-5 space-y-1 text-[var(--muted-fg)]">
                 <li>Google sign-in is completely optional and only triggered when you tap a Drive button.</li>
                 <li>
-                  PingMe only requests the minimal <code>drive.file</code> permission — it can only
-                  access files created or opened through PingMe, never the rest of your Drive.
+                  machaa! only requests the minimal <code>drive.file</code> permission — it can only
+                  access files created or opened through the app, never the rest of your Drive.
                 </li>
                 <li>
                   OAuth access tokens are kept only in memory for the current session and are never
                   stored in IndexedDB or sent to any third party.
                 </li>
                 <li>
-                  Uploaded profile photos are placed inside a <code>PingMe</code> folder in your own
-                  Google Drive and marked viewable by link so people scanning your QR code can see
-                  your avatar without signing in.
+                  Uploaded profile photos are placed inside your own Google Drive and marked
+                  viewable by link so people scanning your QR code can see your avatar without
+                  signing in.
                 </li>
                 <li>
-                  PingMe&apos;s use of information received from Google APIs adheres to the Google API
+                  machaa!&apos;s use of information received from Google APIs adheres to the Google API
                   Services User Data Policy, including the Limited Use requirements.
                 </li>
               </ul>
@@ -91,7 +91,7 @@ export function PrivacyPage() {
             <section className="space-y-1.5">
               <h2 className="font-display text-lg font-bold">5. Open Source</h2>
               <p className="text-[var(--muted-fg)]">
-                PingMe is open-source software licensed under AGPL-3.0. You can inspect the full
+                machaa! is open-source software licensed under AGPL-3.0. You can inspect the full
                 source code on{' '}
                 <a
                   href="https://github.com/nihalmavungal/PingMe"

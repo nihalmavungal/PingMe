@@ -1,8 +1,8 @@
 {
-  "name": "pingme",
+  "name": "machaa",
   "private": true,
-  "version": "1.0.0",
-  "description": "Privacy-first, offline-capable, open-source personal networking platform. Meet people. Remember connections.",
+  "version": "1.1.0",
+  "description": "Ini marakkanda! Meet people. Remember connections. Privacy-first, offline-capable, open-source personal networking app.",
   "license": "AGPL-3.0-only",
   "type": "module",
   "scripts": {

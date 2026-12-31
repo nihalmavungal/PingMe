@@ -145,7 +145,7 @@ export function EventsPage() {
     const created = await createConnection(values);
     setAddingContactFor(null);
     toast({
-      title: 'Connection saved!',
+      title: 'Ini marakkanda!',
       description: `${created.fullName} linked to event.`,
       variant: 'success',
     });
@@ -429,9 +429,9 @@ export function EventsPage() {
       <Dialog open={Boolean(addingContactFor)} onOpenChange={(open) => !open && setAddingContactFor(null)}>
         <DialogContent className="sm:max-w-xl">
           <DialogHeader>
-            <DialogTitle>Add connection to {addingContactFor?.name}</DialogTitle>
+            <DialogTitle>Puthiya machaa?</DialogTitle>
             <DialogDescription>
-              This person will be automatically linked to {addingContactFor?.name}.
+              Will be automatically linked to {addingContactFor?.name}.
             </DialogDescription>
           </DialogHeader>
           {addingContactFor && (

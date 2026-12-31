@@ -8,7 +8,7 @@ Instead, report it privately via GitHub Security Advisories (the **Security → 
 
 ## Security Design Notes
 
-- PingMe stores all user data locally in IndexedDB and sends no network requests with user data.
+- machaa! stores all user data locally in IndexedDB and sends no network requests with user data (aside from optional user-triggered Google Drive photo uploads).
 - URL-fragment payloads are compressed with `lz-string`, **not encrypted**.
 - All decoded payloads and backup imports are validated with `zod` schemas with explicit size limits.
 - Only `http:`, `https:`, `mailto:`, and `tel:` URL schemes are permitted for rendered links.

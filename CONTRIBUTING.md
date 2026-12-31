@@ -1,6 +1,6 @@
-# Contributing to PingMe
+# Contributing to machaa!
 
-Thank you for your interest in contributing to **PingMe**! Because PingMe is a privacy-first, local-only networking app, contributions should preserve these core principles:
+Thank you for your interest in contributing to **machaa!** (*Ini marakkanda!*). Because machaa! is a privacy-first, local-only networking app, contributions should preserve these core principles:
 
 - No backend servers, cloud databases, authentication, or paid APIs.
 - No analytics, telemetry, or third-party tracking.

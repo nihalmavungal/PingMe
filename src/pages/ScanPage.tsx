@@ -73,7 +73,7 @@ export function ScanPage() {
         setScannedProfile(decoded);
         return;
       } catch (err) {
-        setScanError(err instanceof Error ? err.message : 'Invalid PingMe QR code.');
+        setScanError(err instanceof Error ? err.message : 'Invalid Machaa QR code.');
         return;
       }
     }
@@ -90,7 +90,7 @@ export function ScanPage() {
 
     // 3. Reject arbitrary URLs or unsupported QR codes without navigating
     setScanError(
-      'This QR code is not a recognised PingMe profile or vCard. For safety, PingMe never automatically opens external links.',
+      'This QR code is not a recognised Machaa profile or vCard. For safety, Machaa never automatically opens external links.',
     );
   };
 
@@ -137,8 +137,8 @@ export function ScanPage() {
     try {
       const created = await createConnection(payload);
       toast({
-        title: 'Connection saved!',
-        description: `${created.fullName} added to your directory.`,
+        title: 'Ini marakkanda!',
+        description: `${created.fullName} added to your connections.`,
         variant: 'success',
       });
       navigate(`/connections/${created.id}`);
@@ -162,7 +162,7 @@ export function ScanPage() {
     setDuplicateMatches([]);
     setPendingPayload(null);
     toast({
-      title: 'Connection saved!',
+      title: 'Ini marakkanda!',
       description: `Kept both entries for ${created.fullName}.`,
       variant: 'success',
     });
@@ -184,7 +184,7 @@ export function ScanPage() {
           <SparkleBurst color="#DFC5F5" className="-mt-1 h-6 w-6" />
         </div>
         <p className="text-sm text-[var(--muted-fg)] mt-1">
-          Scan a PingMe QR, a return exchange QR, or a vCard QR.
+          Scan a Machaa QR, a return exchange QR, or a vCard QR.
           {activeEvent ? ` New saves default to ${activeEvent.name}.` : ''}
         </p>
       </div>
@@ -211,7 +211,7 @@ export function ScanPage() {
                 Manual import
               </CardTitle>
               <CardDescription className="text-xs">
-                No camera? Paste a PingMe profile link or raw vCard text here.
+                No camera? Paste a Machaa profile link or raw vCard text here.
               </CardDescription>
             </CardHeader>
             <CardContent>

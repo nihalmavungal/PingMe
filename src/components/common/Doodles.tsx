@@ -94,9 +94,9 @@ export function WavySquiggle({ className }: { className?: string }) {
 }
 
 /**
- * Chunky tilted PingMe logo wordmark matching the reference aesthetic
+ * Chunky tilted machaa! logo wordmark (lowercase, bold, playful)
  */
-export function PingMeWordmark({
+export function MachaaWordmark({
   size = 'md',
   className,
 }: {
@@ -114,11 +114,11 @@ export function PingMeWordmark({
     <div className={cn('relative inline-flex flex-col items-center select-none', className)}>
       <span
         className={cn(
-          'font-display font-bold tracking-tight leading-none -rotate-2 inline-block text-[var(--fg)]',
+          'font-display font-bold tracking-tight leading-none -rotate-2 inline-block text-[var(--fg)] lowercase',
           sizeClass,
         )}
       >
-        PingMe
+        machaa<span className="text-[#65a30d] dark:text-[#D4FA38]">!</span>
       </span>
       {size === 'lg' && (
         <>
@@ -136,6 +136,8 @@ export function PingMeWordmark({
     </div>
   );
 }
+
+export const PingMeWordmark = MachaaWordmark;
 
 /**
  * Cute hanging conference badge lanyard doodle peeking out over Event banners

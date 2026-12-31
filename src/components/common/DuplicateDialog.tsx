@@ -42,7 +42,7 @@ export function DuplicateDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle>Possible duplicate detected</DialogTitle>
+          <DialogTitle>Nerathe kandittundallo!</DialogTitle>
           <DialogDescription>
             <strong>{incomingName}</strong> matches an existing connection in your directory. Would
             you like to merge their details or keep both?
