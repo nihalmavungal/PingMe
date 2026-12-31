@@ -1,0 +1,17 @@
+name: Feature Request
+description: Suggest a privacy-first improvement for PingMe
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Remember PingMe operates without a backend, accounts, or analytics.
+    validations:
+      required: true

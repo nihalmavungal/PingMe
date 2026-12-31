@@ -1,0 +1,177 @@
+@import "tailwindcss";
+@import "@fontsource/fredoka/500.css";
+@import "@fontsource/fredoka/600.css";
+@import "@fontsource/fredoka/700.css";
+@import "@fontsource/plus-jakarta-sans/400.css";
+@import "@fontsource/plus-jakarta-sans/500.css";
+@import "@fontsource/plus-jakarta-sans/600.css";
+@import "@fontsource/plus-jakarta-sans/700.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Fredoka", ui-rounded, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --color-background: var(--bg);
+  --color-foreground: var(--fg);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-fg);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-fg);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-fg);
+  --color-lavender: var(--lavender);
+  --color-peach: var(--peach);
+  --color-soft-blue: var(--soft-blue);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-fg);
+}
+
+:root {
+  --bg: #FAF6ED;
+  --fg: #171717;
+  --card: #FFFCF6;
+  --card-fg: #171717;
+  --muted: #F1ECE0;
+  --muted-fg: #66635F;
+  --border: #171717;
+  --ring: #171717;
+  --accent: #D4FA38;
+  --accent-fg: #171717;
+  --accent-soft: #EBFDC0;
+  --lavender: #DFC5F5;
+  --peach: #FFD8BA;
+  --soft-blue: #C9DFFF;
+  --shadow-color: #171717;
+  --destructive: #FF6B6B;
+  --destructive-fg: #171717;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #171714;
+  --fg: #FAF6ED;
+  --card: #22221E;
+  --card-fg: #FAF6ED;
+  --muted: #2D2D27;
+  --muted-fg: #B8B3A8;
+  --border: #FAF6ED;
+  --ring: #D4FA38;
+  --accent: #D4FA38;
+  --accent-fg: #171717;
+  --accent-soft: #313818;
+  --lavender: #C9A6EA;
+  --peach: #F2BE98;
+  --soft-blue: #A8C8F5;
+  --shadow-color: #000000;
+  --destructive: #FF7878;
+  --destructive-fg: #171717;
+  color-scheme: dark;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html,
+  body {
+    background-color: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: none;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  button,
+  a,
+  input,
+  textarea,
+  select {
+    font: inherit;
+    touch-action: manipulation;
+  }
+}
+
+/* Neo-brutalist crisp hard offset shadow utilities */
+.neo-shadow {
+  box-shadow: 4px 4px 0px var(--shadow-color);
+}
+.neo-shadow-sm {
+  box-shadow: 2.5px 2.5px 0px var(--shadow-color);
+}
+.neo-shadow-lg {
+  box-shadow: 6px 6px 0px var(--shadow-color);
+}
+.neo-press {
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+.neo-press:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0px var(--shadow-color);
+}
+.neo-press:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px var(--shadow-color);
+}
+
+.safe-bottom {
+  padding-bottom: max(env(safe-area-inset-bottom), 0.75rem);
+}
+
+.safe-top {
+  padding-top: max(env(safe-area-inset-top), 0px);
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Override html5-qrcode default chrome so it matches our playful theme */
+#pingme-qr-reader {
+  border: none !important;
+}
+#pingme-qr-reader video {
+  border-radius: 1.25rem;
+  object-fit: cover;
+  width: 100% !important;
+  height: 100% !important;
+}
+#pingme-qr-reader__scan_region img {
+  display: none !important;
+}
+#pingme-qr-reader__dashboard {
+  display: none !important;
+}
+
+/* Subtle warm scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--fg) 22%, transparent);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--fg) 38%, transparent);
+}
