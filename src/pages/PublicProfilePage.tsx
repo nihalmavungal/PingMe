@@ -1,8 +1,9 @@
 import { useMemo, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import {
   AlertCircle,
   Check,
+  CheckCircle2,
   Copy,
   Download,
   ExternalLink,
@@ -12,24 +13,54 @@ import {
   Phone,
   Repeat2,
   ShieldCheck,
+  Star,
+  UserPlus,
 } from 'lucide-react';
+import { useActiveEvent, useConnections, useEvents } from '@/hooks/useAppData';
+import { createConnection, mergeIntoConnection, type ConnectionInput } from '@/db/connectionService';
 import { decodeProfilePayload } from '@/services/qrCodec';
 import { generateVCard } from '@/services/vcard';
+import { findDuplicateMatches } from '@/services/duplicates';
 import { getPlatformLabel } from '@/lib/socialPlatforms';
 import { copyToClipboard, downloadTextFile, sanitizeHref, slugifyFilename } from '@/lib/utils';
+import type { DuplicateMatch } from '@/types';
 import { Avatar } from '@/components/common/Avatar';
 import { SocialIcon } from '@/components/common/SocialIcon';
+import { EventPickerField } from '@/components/common/EventPickerField';
+import { DuplicateDialog } from '@/components/common/DuplicateDialog';
 import { LimeStrokes, PingMeWordmark } from '@/components/common/Doodles';
 import { ReturnExchangeModal } from '@/components/qr/ReturnExchangeModal';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
+import { Input, Label, Textarea } from '@/components/ui/input';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog';
+import { useToast } from '@/components/ui/toast';
 
 export function PublicProfilePage() {
+  const { payload } = useParams<{ payload: string }>();
+  const navigate = useNavigate();
+  const { toast } = useToast();
+  const { connections } = useConnections();
+  const { events } = useEvents();
+  const activeEvent = useActiveEvent();
+
   const [copied, setCopied] = useState(false);
   const [exchangeOpen, setExchangeOpen] = useState(false);
-
-  const { payload } = useParams<{ payload: string }>();
+  const [saveSheetOpen, setSaveSheetOpen] = useState(false);
+  const [eventId, setEventId] = useState('');
+  const [tagsInput, setTagsInput] = useState('');
+  const [notes, setNotes] = useState('');
+  const [isFavourite, setIsFavourite] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [duplicateMatches, setDuplicateMatches] = useState<DuplicateMatch[]>([]);
+  const [pendingPayload, setPendingPayload] = useState<ConnectionInput | null>(null);
 
   const decodedResult = useMemo(() => {
     if (!payload) {
@@ -46,6 +77,12 @@ export function PublicProfilePage() {
     }
   }, [payload]);
 
+  const existingMatch = useMemo(() => {
+    if (!decodedResult.ok) return undefined;
+    const matches = findDuplicateMatches(decodedResult.data, connections);
+    return matches[0]?.existing;
+  }, [decodedResult, connections]);
+
   const handleCopyLink = async () => {
     const ok = await copyToClipboard(window.location.href);
     if (ok) {
@@ -56,7 +93,7 @@ export function PublicProfilePage() {
 
   if (!decodedResult.ok) {
     return (
-      <div className="min-h-screen bg-[var(--bg)] text-[var(--fg)] flex items-center justify-center p-4">
+      <div className="min-h-dvh bg-[var(--bg)] text-[var(--fg)] flex items-center justify-center p-4">
         <Card className="w-full max-w-md">
           <CardContent className="p-8 text-center space-y-4">
             <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl border-2 border-[var(--border)] bg-[var(--peach)] text-[#171717]">
@@ -91,6 +128,85 @@ export function PublicProfilePage() {
     downloadTextFile(`${slugifyFilename(profile.fullName)}.vcf`, vcf, 'text/vcard;charset=utf-8');
   };
 
+  const openSaveSheet = () => {
+    setEventId(activeEvent?.id ?? '');
+    setTagsInput('');
+    setNotes('');
+    setIsFavourite(false);
+    setSaveSheetOpen(true);
+  };
+
+  const handleSaveToPingMe = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const parsedTags = Array.from(
+      new Set(
+        tagsInput
+          .split(',')
+          .map((t) => t.trim())
+          .filter(Boolean),
+      ),
+    );
+
+    const connectionData: ConnectionInput = {
+      fullName: profile.fullName,
+      avatar: profile.avatar,
+      bio: profile.bio,
+      designation: profile.designation,
+      organisation: profile.organisation,
+      phone: profile.phone,
+      email: profile.email,
+      location: profile.location,
+      website: profile.website,
+      socialLinks: profile.socialLinks,
+      eventId: eventId || null,
+      metAt: new Date().toISOString(),
+      tags: parsedTags,
+      notes: notes.trim() || undefined,
+      isFavourite,
+    };
+
+    const matches = findDuplicateMatches(connectionData, connections);
+    if (matches.length > 0) {
+      setPendingPayload(connectionData);
+      setDuplicateMatches(matches);
+      return;
+    }
+
+    setSaving(true);
+    try {
+      const created = await createConnection(connectionData);
+      setSaveSheetOpen(false);
+      toast({
+        title: 'Saved to PingMe!',
+        description: `${created.fullName} added to your connections.`,
+        variant: 'success',
+      });
+      navigate(`/connections/${created.id}`);
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const handleMerge = async (existingId: string) => {
+    if (!pendingPayload) return;
+    const merged = await mergeIntoConnection(existingId, pendingPayload);
+    setDuplicateMatches([]);
+    setPendingPayload(null);
+    setSaveSheetOpen(false);
+    toast({ title: 'Connections merged!', description: `Updated ${merged.fullName}.`, variant: 'success' });
+    navigate(`/connections/${merged.id}`);
+  };
+
+  const handleKeepBoth = async () => {
+    if (!pendingPayload) return;
+    const created = await createConnection(pendingPayload);
+    setDuplicateMatches([]);
+    setPendingPayload(null);
+    setSaveSheetOpen(false);
+    toast({ title: 'Saved to PingMe!', description: `Added ${created.fullName}.`, variant: 'success' });
+    navigate(`/connections/${created.id}`);
+  };
+
   return (
     <div className="min-h-dvh overflow-x-clip bg-[var(--bg)] text-[var(--fg)] px-4 py-6 pt-[max(1.5rem,env(safe-area-inset-top))] pb-[max(2rem,env(safe-area-inset-bottom))] sm:py-12">
       <div className="mx-auto max-w-md space-y-5">
@@ -120,20 +236,47 @@ export function PublicProfilePage() {
           </div>
         </div>
 
-        {/* Primary actions */}
+        {/* Primary actions — works whether opened via camera or in-app scanner */}
         <div className="space-y-2.5">
-          <Button size="lg" className="w-full" onClick={handleSaveVCard}>
-            <Download className="h-4.5 w-4.5" />
-            Save Contact (.vcf)
-          </Button>
-          <div className="grid grid-cols-2 gap-2.5">
-            <Button variant="peach" className="px-3 text-xs sm:text-sm" onClick={() => setExchangeOpen(true)}>
-              <Repeat2 className="h-4 w-4 shrink-0" />
-              <span className="truncate">Share Details</span>
+          {existingMatch ? (
+            <Button size="lg" variant="lavender" className="w-full" asChild>
+              <Link to={`/connections/${existingMatch.id}`}>
+                <CheckCircle2 className="h-4.5 w-4.5" />
+                Saved in PingMe · View
+              </Link>
             </Button>
-            <Button variant="outline" className="px-3 text-xs sm:text-sm" onClick={handleCopyLink}>
-              {copied ? <Check className="h-4 w-4 shrink-0" /> : <Copy className="h-4 w-4 shrink-0" />}
-              <span className="truncate">{copied ? 'Copied!' : 'Copy Link'}</span>
+          ) : (
+            <Button size="lg" className="w-full" onClick={openSaveSheet}>
+              <UserPlus className="h-4.5 w-4.5" />
+              Save to PingMe
+            </Button>
+          )}
+
+          <div className="grid grid-cols-[1fr_1fr_auto] gap-2">
+            <Button
+              variant="peach"
+              className="px-2.5 text-xs sm:text-sm"
+              onClick={() => setExchangeOpen(true)}
+            >
+              <Repeat2 className="h-4 w-4 shrink-0" />
+              <span className="truncate">Share Back</span>
+            </Button>
+            <Button
+              variant="outline"
+              className="px-2.5 text-xs sm:text-sm"
+              onClick={handleSaveVCard}
+            >
+              <Download className="h-4 w-4 shrink-0" />
+              <span className="truncate">Phone (.vcf)</span>
+            </Button>
+            <Button
+              variant="outline"
+              size="icon"
+              onClick={handleCopyLink}
+              aria-label={copied ? 'Link copied' : 'Copy profile link'}
+              title="Copy link"
+            >
+              {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
             </Button>
           </div>
         </div>
@@ -239,10 +382,91 @@ export function PublicProfilePage() {
         </div>
       </div>
 
+      {/* Save directly to PingMe bottom sheet (remarks + event only; sender's details stay read-only) */}
+      <Dialog open={saveSheetOpen} onOpenChange={setSaveSheetOpen}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <div className="flex items-center justify-between gap-2 pr-8">
+              <div>
+                <DialogTitle>Save {profile.fullName}</DialogTitle>
+                <DialogDescription>
+                  Add where you met &amp; any remarks. Their shared details stay as-is.
+                </DialogDescription>
+              </div>
+              <Button
+                type="button"
+                variant={isFavourite ? 'default' : 'outline'}
+                size="icon-sm"
+                onClick={() => setIsFavourite((v) => !v)}
+                aria-label={isFavourite ? 'Remove from favourites' : 'Mark as favourite'}
+              >
+                <Star className={`h-4 w-4 ${isFavourite ? 'fill-current' : ''}`} />
+              </Button>
+            </div>
+          </DialogHeader>
+
+          <form onSubmit={handleSaveToPingMe} className="space-y-4">
+            <EventPickerField
+              id="pp-event"
+              label="Event where you met"
+              value={eventId}
+              onChange={setEventId}
+              events={events}
+            />
+
+            <div>
+              <Label htmlFor="pp-tags">Tags (comma separated)</Label>
+              <Input
+                id="pp-tags"
+                value={tagsInput}
+                onChange={(e) => setTagsInput(e.target.value)}
+                placeholder="hardware, design, hackathon"
+                className="mt-1"
+              />
+            </div>
+
+            <div>
+              <Label htmlFor="pp-notes">Remarks / How we met</Label>
+              <Textarea
+                id="pp-notes"
+                value={notes}
+                onChange={(e) => setNotes(e.target.value)}
+                placeholder="Add a quick note so you remember this conversation..."
+                className="mt-1 min-h-[76px]"
+              />
+            </div>
+
+            <div className="flex flex-wrap items-center justify-end gap-2 pt-1">
+              <Button type="button" variant="outline" onClick={() => setSaveSheetOpen(false)}>
+                Cancel
+              </Button>
+              <Button type="submit" disabled={saving}>
+                <UserPlus className="h-4 w-4" />
+                {saving ? 'Saving...' : 'Confirm & Save'}
+              </Button>
+            </div>
+          </form>
+        </DialogContent>
+      </Dialog>
+
       <ReturnExchangeModal
         open={exchangeOpen}
         onOpenChange={setExchangeOpen}
         recipientName={profile.fullName}
+      />
+
+      <DuplicateDialog
+        open={duplicateMatches.length > 0}
+        onOpenChange={(open) => {
+          if (!open) {
+            setDuplicateMatches([]);
+            setPendingPayload(null);
+          }
+        }}
+        matches={duplicateMatches}
+        incomingName={profile.fullName}
+        onMerge={handleMerge}
+        onKeepBoth={handleKeepBoth}
       />
     </div>
   );
