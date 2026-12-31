@@ -18,7 +18,7 @@ import { QuickQrModal } from '@/components/qr/QuickQrModal';
 import { PingMeWordmark } from '@/components/common/Doodles';
 
 const NAV_ITEMS = [
-  { to: '/', label: 'Home', icon: Home, end: true },
+  { to: '/dashboard', label: 'Home', icon: Home, end: true },
   { to: '/connections', label: 'Connections', icon: Users },
   { to: '/scan', label: 'Scan', icon: ScanLine, prominent: true },
   { to: '/events', label: 'Events', icon: CalendarDays },

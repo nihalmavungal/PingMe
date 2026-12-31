@@ -22,7 +22,7 @@ export function OnboardingPage() {
       description: 'Your digital card is saved on this device.',
       variant: 'success',
     });
-    navigate('/', { replace: true });
+    navigate('/dashboard', { replace: true });
   };
 
   if (step === 'welcome') {
@@ -109,7 +109,7 @@ export function OnboardingPage() {
               showSharingControls
               onSubmit={handleSave}
               secondaryAction={
-                <Button type="button" variant="outline" onClick={() => setStep('welcome')}>
+                <Button type="button" variant="outline" onClick={() => navigate('/')}>
                   Back
                 </Button>
               }
