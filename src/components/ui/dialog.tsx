@@ -34,7 +34,7 @@ export const DialogContent = React.forwardRef<
       className={cn(
         // Native full-width bottom-sheet on phones, centered neo-brutalist modal on sm+
         'fixed z-50 grid gap-4 border-2 border-[var(--border)] bg-[var(--card)] text-[var(--fg)] overflow-y-auto focus:outline-none',
-        'bottom-0 inset-x-0 w-full max-w-none max-h-[88dvh] rounded-t-3xl rounded-b-none border-b-0 border-x-0 sm:border-x-2 px-5 pt-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-[0_-4px_0px_var(--shadow-color)]',
+        'bottom-0 left-0 right-0 w-auto max-w-none max-h-[88dvh] rounded-t-3xl rounded-b-none border-b-0 border-x-0 sm:border-x-2 px-5 pt-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-[0_-4px_0px_var(--shadow-color)]',
         'sm:bottom-auto sm:left-1/2 sm:right-auto sm:top-1/2 sm:w-[calc(100%-2rem)] sm:max-w-lg sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-3xl sm:border-b-2 sm:p-6 sm:max-h-[90vh] sm:shadow-[6px_6px_0px_var(--shadow-color)]',
         className,
       )}

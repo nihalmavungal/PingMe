@@ -92,7 +92,7 @@ export function PublicProfilePage() {
   };
 
   return (
-    <div className="min-h-dvh bg-[var(--bg)] text-[var(--fg)] px-4 py-6 pt-[max(1.5rem,env(safe-area-inset-top))] pb-[max(2rem,env(safe-area-inset-bottom))] sm:py-12">
+    <div className="min-h-dvh overflow-x-clip bg-[var(--bg)] text-[var(--fg)] px-4 py-6 pt-[max(1.5rem,env(safe-area-inset-top))] pb-[max(2rem,env(safe-area-inset-bottom))] sm:py-12">
       <div className="mx-auto max-w-md space-y-5">
         {/* Slightly tilted lavender hero card */}
         <div className="relative rounded-3xl border-2 border-[var(--border)] bg-[var(--lavender)] p-6 text-[#171717] shadow-[5px_5px_0px_var(--shadow-color)] -rotate-[0.8deg]">

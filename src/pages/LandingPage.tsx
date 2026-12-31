@@ -174,7 +174,7 @@ export function LandingPage() {
   };
 
   return (
-    <div className="min-h-dvh bg-[var(--bg)] text-[var(--fg)]">
+    <div className="min-h-dvh overflow-x-clip bg-[var(--bg)] text-[var(--fg)]">
       {/* Public Top Navigation */}
       <header className="sticky top-0 z-30 border-b-2 border-[var(--border)] bg-[var(--card)]/95 backdrop-blur-sm">
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
