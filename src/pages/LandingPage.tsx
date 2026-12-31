@@ -79,9 +79,11 @@ export function LandingPage() {
 
       <main className="flex-1">
         {/* Clean Minimal Hero */}
-        <section className="mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-20">
-          <div className="grid items-center gap-10 md:grid-cols-[1.1fr_0.9fr]">
-            <div className="space-y-5 text-center md:text-left">
+        <section className="mx-auto max-w-2xl px-4 py-10 sm:px-6 sm:py-16">
+          <div className="flex flex-col items-center text-center gap-6">
+            <MeetIllustration className="max-w-[230px] sm:max-w-[280px]" />
+
+            <div className="space-y-4">
               <div className="space-y-1.5">
                 <p className="font-display text-sm font-bold tracking-wide text-[var(--muted-fg)]">
                   Hey, Machaa! · ഇനി മറക്കണ്ട!
@@ -98,13 +100,13 @@ export function LandingPage() {
                 </h1>
               </div>
 
-              <p className="mx-auto md:mx-0 max-w-md text-base text-[var(--muted-fg)] leading-relaxed">
+              <p className="mx-auto max-w-md text-base text-[var(--muted-fg)] leading-relaxed">
                 <strong className="text-[var(--fg)]">Meet people. Remember connections.</strong>{' '}
                 A free, open-source, privacy-first networking app. Share your digital identity via
                 QR code and keep everyone you meet stored locally on your device.
               </p>
 
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center md:justify-start gap-3 pt-1">
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 pt-2">
                 <Button size="lg" onClick={handleOpenApp} className="justify-center">
                   {hasProfile ? 'Go to Dashboard' : 'Get Started'}
                   <ArrowRight className="h-5 w-5" />
@@ -113,10 +115,6 @@ export function LandingPage() {
                   <Link to="/privacy">Privacy Policy</Link>
                 </Button>
               </div>
-            </div>
-
-            <div className="flex justify-center">
-              <MeetIllustration className="max-w-[260px] sm:max-w-[300px]" />
             </div>
           </div>
         </section>
