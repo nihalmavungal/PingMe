@@ -66,7 +66,7 @@ export function HomePage() {
     if (navigator.share) {
       try {
         await navigator.share({
-          title: `${profile?.fullName ?? 'My'} PingMe Card`,
+          title: `${profile?.fullName ?? 'My'} PingMe Profile`,
           text: 'Connect with me on PingMe',
           url: shareData.url,
         });
@@ -140,7 +140,7 @@ export function HomePage() {
           />
           <div className="min-w-0">
             <h2 className="font-display text-xl sm:text-3xl font-bold tracking-tight truncate">
-              {profile?.fullName || 'Set up your card'}
+              {profile?.fullName || 'Set up your profile'}
             </h2>
             <p className="text-xs sm:text-sm font-medium text-[#171717]/80 mt-0.5 line-clamp-2">
               {[profile?.designation, profile?.organisation, profile?.location]

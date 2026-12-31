@@ -41,7 +41,7 @@ export function QrCodeCard({
     if (navigator.share) {
       try {
         await navigator.share({
-          title: title || 'PingMe Digital Card',
+          title: title || 'PingMe Profile',
           text: subtitle || 'Connect with me on PingMe',
           url,
         });

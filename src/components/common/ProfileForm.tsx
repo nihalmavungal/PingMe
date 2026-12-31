@@ -566,7 +566,7 @@ export function ProfileForm({
           <div>
             <Label className="text-sm font-bold text-[var(--fg)]">Social links</Label>
             <p className="text-xs text-[var(--muted-fg)]">
-              Add Instagram, LinkedIn, GitHub, X, WhatsApp &amp; more. They appear on your shared card!
+              Add Instagram, LinkedIn, GitHub, X, WhatsApp &amp; more. They appear on your shared profile!
             </p>
           </div>
           {showSharingControls && (

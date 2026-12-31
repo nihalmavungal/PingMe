@@ -17,7 +17,7 @@ export default defineConfig({
       manifest: {
         name: 'PingMe — Personal Networking',
         short_name: 'PingMe',
-        description: 'Meet people. Remember connections. Privacy-first, offline-capable digital business card and connection manager.',
+        description: 'Meet people. Remember connections. Privacy-first, offline-capable personal networking platform and connection manager.',
         theme_color: '#FAF6ED',
         background_color: '#FAF6ED',
         display: 'standalone',

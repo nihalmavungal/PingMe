@@ -47,7 +47,7 @@ export function ProfilePage() {
           <Button variant="outline" size="sm" asChild>
             <Link to={`/p/${shareData.encoded}`}>
               <ExternalLink className="h-4 w-4" />
-              Preview public card
+              Preview public profile
             </Link>
           </Button>
         )}

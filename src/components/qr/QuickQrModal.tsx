@@ -33,7 +33,7 @@ export function QuickQrModal({ open, onOpenChange }: QuickQrModalProps) {
         <DialogHeader>
           <DialogTitle>Your PingMe QR</DialogTitle>
           <DialogDescription>
-            Have someone scan this with their camera to open your card and exchange details.
+            Have someone scan this with their camera to open your profile and exchange details.
           </DialogDescription>
         </DialogHeader>
 
@@ -65,7 +65,7 @@ export function QuickQrModal({ open, onOpenChange }: QuickQrModalProps) {
               <Button variant="ghost" size="sm" asChild onClick={() => onOpenChange(false)}>
                 <Link to={`/p/${encoded.encoded}`}>
                   <ExternalLink className="h-3.5 w-3.5" />
-                  Preview card
+                  Preview profile
                 </Link>
               </Button>
             </div>

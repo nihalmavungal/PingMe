@@ -184,7 +184,7 @@ export function ScanPage() {
           <SparkleBurst color="#DFC5F5" className="-mt-1 h-6 w-6" />
         </div>
         <p className="text-sm text-[var(--muted-fg)] mt-1">
-          Scan a PingMe card, a return exchange QR, or a vCard QR.
+          Scan a PingMe QR, a return exchange QR, or a vCard QR.
           {activeEvent ? ` New saves default to ${activeEvent.name}.` : ''}
         </p>
       </div>
@@ -235,7 +235,7 @@ export function ScanPage() {
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <CheckCircle2 className="h-5 w-5 text-lime-600 shrink-0" />
-              <h2 className="font-display text-xl font-bold">Card detected!</h2>
+              <h2 className="font-display text-xl font-bold">Profile detected!</h2>
             </div>
             <Button
               variant="outline"

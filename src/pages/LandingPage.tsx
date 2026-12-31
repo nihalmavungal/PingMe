@@ -1,14 +1,11 @@
-import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
-  AlertCircle,
   ArrowRight,
   CalendarDays,
   CheckCircle2,
   CloudUpload,
   ExternalLink,
   HardDrive,
-  Loader2,
   Lock,
   QrCode,
   Repeat2,
@@ -18,27 +15,24 @@ import {
   Users,
 } from 'lucide-react';
 import { useProfile, useSettings } from '@/hooks/useAppData';
-import { requestDriveAccessToken, resolveGoogleClientId } from '@/services/googleDrive';
-import { markOnboardingCompleted } from '@/db/settingsService';
 import { LimeStrokes, MeetIllustration, PingMeWordmark, SparkleBurst } from '@/components/common/Doodles';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
-import { useToast } from '@/components/ui/toast';
 
 const FEATURES = [
   {
     icon: QrCode,
-    title: 'Digital Business Card & QR',
+    title: 'Digital Profile & QR',
     description:
-      'Build a personal card with your bio, role, contact info, and social links. Toggle exactly which fields are shared in your compact lz-string URL-fragment QR code.',
+      'Build a personal profile with your bio, role, contact info, and social links. Toggle exactly which fields are shared in your compact lz-string URL-fragment QR code.',
     color: 'bg-[var(--lavender)]',
   },
   {
     icon: Repeat2,
     title: 'Two-Way Contact Exchange',
     description:
-      'Anyone scanning your QR opens a standalone public card with one-tap .vcf download, link copy, and Share Details to show a return QR — no account required.',
+      'Anyone scanning your QR opens a standalone public profile with one-tap .vcf download, link copy, and Share Details to show a return QR — no account required.',
     color: 'bg-[var(--accent)]',
   },
   {
@@ -74,92 +68,38 @@ const FEATURES = [
 const STEPS = [
   {
     number: '01',
-    title: 'Create your digital card',
-    description: 'Add your name and any optional contact details or social links. Toggle which fields stay private or appear in your shared QR.',
+    title: 'Create your digital profile',
+    description:
+      'Add your name and any optional contact details or social links. Toggle which fields stay private or appear in your shared QR.',
     bg: 'bg-[var(--lavender)]',
   },
   {
     number: '02',
     title: 'Show your QR code',
-    description: 'Open your card from the dashboard or one-tap QR modal whenever you meet someone at an event or meetup.',
+    description:
+      'Open your profile QR from the dashboard or one-tap QR modal whenever you meet someone at an event or meetup.',
     bg: 'bg-[var(--accent)]',
   },
   {
     number: '03',
     title: 'Exchange two ways',
-    description: 'They save your .vcf contact card and tap Share Details to show their own return QR code for you to scan back.',
+    description:
+      'They save your .vcf contact file and tap Share Details to show their own return QR code for you to scan back.',
     bg: 'bg-[var(--soft-blue)]',
   },
   {
     number: '04',
     title: 'Remember how you met',
-    description: 'Assign the event, add tags, and write private remarks so every conversation stays easy to recall later.',
+    description:
+      'Assign the event, add tags, and write private remarks so every conversation stays easy to recall later.',
     bg: 'bg-[var(--peach)]',
   },
 ];
-
-/**
- * Crisp inline Google "G" mark for the Sign in with Google button.
- */
-function GoogleMark() {
-  return (
-    <svg viewBox="0 0 24 24" className="h-4.5 w-4.5 shrink-0" aria-hidden="true">
-      <path
-        fill="#4285F4"
-        d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"
-      />
-      <path
-        fill="#34A853"
-        d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"
-      />
-      <path
-        fill="#FBBC05"
-        d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"
-      />
-      <path
-        fill="#EA4335"
-        d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"
-      />
-    </svg>
-  );
-}
 
 export function LandingPage() {
   const { profile } = useProfile();
   const { settings } = useSettings();
   const navigate = useNavigate();
-  const { toast } = useToast();
-
-  const [signingIn, setSigningIn] = useState(false);
-  const [authError, setAuthError] = useState<string | null>(null);
-
-  const googleClientId = resolveGoogleClientId(settings.googleClientId);
-
-  const handleGoogleSignIn = async () => {
-    setAuthError(null);
-    if (!googleClientId) {
-      setAuthError(
-        'Google OAuth Client ID is not configured on this deployment. You can still use PingMe directly without signing in.',
-      );
-      return;
-    }
-
-    setSigningIn(true);
-    try {
-      await requestDriveAccessToken(googleClientId);
-      await markOnboardingCompleted();
-      toast({
-        title: 'Connected with Google!',
-        description: 'Redirecting to your PingMe dashboard.',
-        variant: 'success',
-      });
-      navigate('/dashboard', { replace: true });
-    } catch (err) {
-      setAuthError(err instanceof Error ? err.message : 'Google sign-in was cancelled or failed.');
-    } finally {
-      setSigningIn(false);
-    }
-  };
 
   const handleOpenApp = () => {
     if (profile || settings.onboardingCompleted) {
@@ -251,57 +191,32 @@ export function LandingPage() {
                 </div>
 
                 <p className="mx-auto lg:mx-0 max-w-xl text-base sm:text-lg text-[var(--muted-fg)] leading-relaxed">
-                  <strong>PingMe</strong> is a free, privacy-first digital business card and
-                  personal networking web app. Share your digital identity via QR code, exchange
-                  contact details two ways, and keep private notes about everyone you meet — all
-                  stored locally on your device.
+                  <strong>PingMe</strong> is a free, privacy-first personal networking web app.
+                  Share your digital identity via QR code, exchange contact details two ways, and
+                  keep private notes about everyone you meet — all stored locally on your device.
                 </p>
               </div>
 
-              {/* Primary CTAs including clearly visible Sign in with Google button */}
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3">
-                <Button
-                  size="lg"
-                  variant="secondary"
-                  className="bg-[#FFFCF6] text-[#171717] justify-center"
-                  disabled={signingIn}
-                  onClick={handleGoogleSignIn}
-                >
-                  {signingIn ? (
-                    <Loader2 className="h-4.5 w-4.5 animate-spin" />
-                  ) : (
-                    <GoogleMark />
-                  )}
-                  <span>{signingIn ? 'Signing in...' : 'Sign in with Google'}</span>
-                </Button>
-
                 <Button size="lg" onClick={handleOpenApp} className="justify-center">
-                  {profile || settings.onboardingCompleted ? 'Go to Dashboard' : 'Get Started Free'}
+                  {profile || settings.onboardingCompleted ? 'Go to Dashboard' : 'Get Started'}
                   <ArrowRight className="h-5 w-5" />
+                </Button>
+                <Button size="lg" variant="outline" asChild className="justify-center">
+                  <Link to="/privacy">
+                    <ShieldCheck className="h-4.5 w-4.5" />
+                    Privacy Policy
+                  </Link>
                 </Button>
               </div>
 
-              {authError && (
-                <div className="mx-auto lg:mx-0 max-w-md flex items-start gap-2 rounded-2xl border-2 border-[var(--border)] bg-[var(--peach)] px-3.5 py-2.5 text-left text-xs font-semibold text-[#171717]">
-                  <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
-                  <span>{authError}</span>
-                </div>
-              )}
-
               <p className="text-xs font-medium text-[var(--muted-fg)]">
-                Google sign-in is optional — only used if you want to upload or pick a profile photo
-                in your own Google Drive. Read our{' '}
-                <Link
-                  to="/privacy"
-                  className="font-bold text-[var(--fg)] underline underline-offset-4"
-                >
-                  Privacy Policy
-                </Link>
-                .
+                No account or login needed. Google sign-in is completely optional and only requested
+                inside your profile if you choose to upload a photo to your own Google Drive.
               </p>
             </div>
 
-            {/* Playful Hero Illustration Card */}
+            {/* Playful Hero Illustration */}
             <div className="flex justify-center">
               <div className="relative rounded-3xl border-2 border-[var(--border)] bg-[var(--card)] p-6 sm:p-8 shadow-[6px_6px_0px_var(--shadow-color)] rotate-[1deg]">
                 <LimeStrokes className="absolute -right-3 -top-4 h-7 w-9" />
@@ -399,9 +314,10 @@ export function LandingPage() {
 
               <p className="text-sm sm:text-base leading-relaxed max-w-3xl">
                 Because PingMe has <strong>no backend server or cloud database</strong>, full-size
-                profile photos cannot fit inside a QR code. Signing in with Google allows you to
-                optionally store your profile picture directly in <strong>your own Google Drive</strong>{' '}
-                so people scanning your QR code can see your photo without PingMe hosting it.
+                profile photos cannot fit inside a QR code. Google sign-in is only prompted when you
+                tap <strong>Upload to Drive</strong> or <strong>Pick from Drive</strong> inside your
+                profile, storing your picture directly in <strong>your own Google Drive</strong> so
+                people scanning your QR code can see your photo without PingMe hosting it.
               </p>
 
               <div className="grid gap-3 sm:grid-cols-2">
@@ -434,15 +350,6 @@ export function LandingPage() {
               </div>
 
               <div className="flex flex-wrap items-center gap-3 pt-1">
-                <Button
-                  variant="secondary"
-                  className="bg-[#FFFCF6] text-[#171717]"
-                  disabled={signingIn}
-                  onClick={handleGoogleSignIn}
-                >
-                  {signingIn ? <Loader2 className="h-4 w-4 animate-spin" /> : <GoogleMark />}
-                  <span>Sign in with Google</span>
-                </Button>
                 <Button variant="outline" asChild className="bg-[#FFFCF6] text-[#171717]">
                   <Link to="/privacy">
                     <ShieldCheck className="h-4 w-4" />

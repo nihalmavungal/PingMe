@@ -43,7 +43,7 @@ export function ReturnExchangeModal({
     await markOnboardingCompleted();
     setEditing(false);
     toast({
-      title: 'Your PingMe card is ready!',
+      title: 'Your PingMe profile is ready!',
       description: `Show this QR code to ${recipientName}.`,
       variant: 'success',
     });
@@ -63,18 +63,18 @@ export function ReturnExchangeModal({
       <DialogContent className={needsProfile ? 'sm:max-w-lg' : 'sm:max-w-sm'}>
         <DialogHeader>
           <DialogTitle>
-            {needsProfile ? 'Create your card first' : 'Show this QR code'}
+            {needsProfile ? 'Create your profile first' : 'Show this QR code'}
           </DialogTitle>
           <DialogDescription>
             {needsProfile
-              ? `Set up your PingMe card once so you can share it with ${recipientName} and everyone you meet next.`
-              : `Ask ${recipientName} to scan this with PingMe to save your card right away.`}
+              ? `Set up your PingMe profile once so you can share it with ${recipientName} and everyone you meet next.`
+              : `Ask ${recipientName} to scan this with PingMe to save your profile right away.`}
           </DialogDescription>
         </DialogHeader>
 
         {loading ? (
           <div className="py-10 text-center text-sm font-semibold text-[var(--muted-fg)]">
-            Loading your card...
+            Loading your profile...
           </div>
         ) : profile && shareData && !editing ? (
           <div className="space-y-4">
@@ -89,7 +89,7 @@ export function ReturnExchangeModal({
             <div className="flex items-center justify-between border-t-2 border-[var(--border)]/15 pt-3">
               <Button variant="ghost" size="sm" onClick={() => setEditing(true)}>
                 <Pencil className="h-3.5 w-3.5" />
-                Edit card
+                Edit profile
               </Button>
               <Button variant="ghost" size="sm" asChild onClick={() => onOpenChange(false)}>
                 <Link to="/profile">Open my profile</Link>

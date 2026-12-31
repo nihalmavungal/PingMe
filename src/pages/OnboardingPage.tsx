@@ -19,7 +19,7 @@ export function OnboardingPage() {
     await markOnboardingCompleted();
     toast({
       title: 'Welcome to PingMe!',
-      description: 'Your digital card is saved on this device.',
+      description: 'Your PingMe profile is saved on this device.',
       variant: 'success',
     });
     navigate('/dashboard', { replace: true });
@@ -57,7 +57,7 @@ export function OnboardingPage() {
             </h1>
 
             <p className="text-sm text-[var(--muted-fg)] leading-relaxed max-w-[290px] mx-auto">
-              Good conversations deserve lasting connections. Share your card offline &amp; keep track
+              Good conversations deserve lasting connections. Share your profile offline &amp; keep track
               of everyone you meet.
             </p>
           </div>
@@ -94,7 +94,7 @@ export function OnboardingPage() {
             <PingMeWordmark size="sm" />
           </div>
           <h1 className="font-display text-3xl font-bold tracking-tight pt-1">
-            Make your card!
+            Make your profile!
           </h1>
           <p className="text-sm text-[var(--muted-fg)] max-w-md">
             Only your name is needed to start. Everything else is optional and stays private on your
