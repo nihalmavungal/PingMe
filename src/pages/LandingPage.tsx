@@ -80,43 +80,41 @@ export function LandingPage() {
       <main className="flex-1">
         {/* Clean Minimal Hero */}
         <section className="mx-auto max-w-2xl px-4 py-10 sm:px-6 sm:py-16">
-          <div className="flex flex-col items-center text-center gap-6">
-            <MeetIllustration className="max-w-[230px] sm:max-w-[280px]" />
-
-            <div className="space-y-4">
-              <div className="space-y-1.5">
-                <p className="font-display text-sm font-bold tracking-wide text-[var(--muted-fg)]">
-                  Ini marakkanda! · ഇനി മറക്കണ്ട!
-                </p>
-                <h1 className="font-display text-4xl sm:text-5xl font-bold leading-[1.08] tracking-tight">
-                  Meet people.
-                  <br />
-                  Remember
-                  <br />
-                  <span className="relative inline-block">
-                    <span className="relative z-10 px-1">connections.</span>
-                    <span
-                      aria-hidden="true"
-                      className="absolute inset-x-0 bottom-1 h-3.5 rounded-full bg-[var(--accent)] -rotate-1"
-                    />
-                  </span>
-                </h1>
-              </div>
-
-              <p className="mx-auto max-w-md text-base text-[var(--muted-fg)] leading-relaxed">
-                A free, privacy-first networking app. Share your digital identity via QR code and
-                keep everyone you meet stored locally on your device.
+          <div className="flex flex-col items-center text-center gap-5">
+            <div className="space-y-1.5">
+              <p className="font-display text-sm font-bold tracking-wide text-[var(--muted-fg)]">
+                Ini marakkanda! · ഇനി മറക്കണ്ട!
               </p>
+              <h1 className="font-display text-4xl sm:text-5xl font-bold leading-[1.08] tracking-tight">
+                Meet people.
+                <br />
+                Remember
+                <br />
+                <span className="relative inline-block">
+                  <span className="relative z-10 px-1">connections.</span>
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-x-0 bottom-1 h-3.5 rounded-full bg-[var(--accent)] -rotate-1"
+                  />
+                </span>
+              </h1>
+            </div>
 
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 pt-2">
-                <Button size="lg" onClick={handleOpenApp} className="justify-center">
-                  {hasProfile ? 'Go to Dashboard' : 'Get Started'}
-                  <ArrowRight className="h-5 w-5" />
-                </Button>
-                <Button size="lg" variant="outline" asChild className="justify-center">
-                  <Link to="/privacy">Privacy Policy</Link>
-                </Button>
-              </div>
+            <MeetIllustration className="max-w-[240px] sm:max-w-[290px]" />
+
+            <p className="mx-auto max-w-md text-base text-[var(--muted-fg)] leading-relaxed">
+              A free, privacy-first networking app. Share your digital identity via QR code and
+              keep everyone you meet stored locally on your device.
+            </p>
+
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 w-full sm:w-auto pt-1">
+              <Button size="lg" onClick={handleOpenApp} className="justify-center">
+                {hasProfile ? 'Go to Dashboard' : 'Get Started'}
+                <ArrowRight className="h-5 w-5" />
+              </Button>
+              <Button size="lg" variant="outline" asChild className="justify-center">
+                <Link to="/privacy">Privacy Policy</Link>
+              </Button>
             </div>
           </div>
         </section>
