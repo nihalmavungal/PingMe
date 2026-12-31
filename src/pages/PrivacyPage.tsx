@@ -89,10 +89,9 @@ export function PrivacyPage() {
             </section>
 
             <section className="space-y-1.5">
-              <h2 className="font-display text-lg font-bold">5. Open Source</h2>
+              <h2 className="font-display text-lg font-bold">5. Questions &amp; Updates</h2>
               <p className="text-[var(--muted-fg)]">
-                machaa! is open-source software licensed under AGPL-3.0. You can inspect the full
-                source code on{' '}
+                For issues, questions, or updates, visit the project on{' '}
                 <a
                   href="https://github.com/nihalmavungal/PingMe"
                   target="_blank"

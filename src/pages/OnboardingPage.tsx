@@ -78,7 +78,7 @@ export function OnboardingPage() {
           </div>
 
           <p className="text-[11px] font-medium text-[var(--muted-fg)]">
-            No account · No cloud · Open source (AGPL-3.0)
+            No account · No cloud · Local-first
           </p>
         </div>
       </div>

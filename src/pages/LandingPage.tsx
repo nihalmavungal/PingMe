@@ -104,8 +104,8 @@ export function LandingPage() {
               </div>
 
               <p className="mx-auto max-w-md text-base text-[var(--muted-fg)] leading-relaxed">
-                A free, open-source, privacy-first networking app. Share your digital identity via
-                QR code and keep everyone you meet stored locally on your device.
+                A free, privacy-first networking app. Share your digital identity via QR code and
+                keep everyone you meet stored locally on your device.
               </p>
 
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 pt-2">
@@ -195,7 +195,6 @@ export function LandingPage() {
             >
               GitHub <ExternalLink className="h-3 w-3" />
             </a>
-            <span>AGPL-3.0</span>
           </div>
         </div>
       </footer>

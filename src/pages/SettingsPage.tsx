@@ -304,8 +304,7 @@ export function SettingsPage() {
             Anyone with the QR code or link can read the fields you marked as shareable.
           </p>
           <p>
-            • machaa! is open-source software licensed under AGPL-3.0 with zero analytics or
-            tracking.{' '}
+            • machaa! runs with zero analytics or tracking.{' '}
             <Link to="/privacy" className="font-semibold text-[var(--fg)] underline underline-offset-4">
               Read full Privacy Policy
             </Link>
