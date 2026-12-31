@@ -41,6 +41,27 @@ const FEATURES = [
   },
 ];
 
+const STEPS = [
+  {
+    number: '01',
+    title: 'Set up your profile',
+    description: 'Add your name, links, and pick exactly what you want to share.',
+    bg: 'bg-[var(--lavender)]',
+  },
+  {
+    number: '02',
+    title: 'Show or scan a QR',
+    description: 'Swap details both ways — or let them save your contact with no sign-up.',
+    bg: 'bg-[var(--accent)]',
+  },
+  {
+    number: '03',
+    title: 'Ini marakkanda!',
+    description: 'Tag the event and jot a quick private note so you always remember.',
+    bg: 'bg-[var(--peach)]',
+  },
+];
+
 export function LandingPage() {
   const { profile } = useProfile();
   const { settings } = useSettings();
@@ -137,6 +158,31 @@ export function LandingPage() {
                     </div>
                   </CardContent>
                 </Card>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Minimal 3-Step How It Works */}
+        <section className="border-t-2 border-[var(--border)]">
+          <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-14 space-y-6">
+            <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-center sm:text-left">
+              How it works
+            </h2>
+            <div className="grid gap-4 sm:grid-cols-3">
+              {STEPS.map(({ number, title, description, bg }) => (
+                <div
+                  key={number}
+                  className="rounded-3xl border-2 border-[var(--border)] bg-[var(--card)] p-5 shadow-[3px_3px_0px_var(--shadow-color)] space-y-2.5"
+                >
+                  <span
+                    className={`inline-flex h-9 w-9 items-center justify-center rounded-full border-2 border-[#171717] font-display text-xs font-bold text-[#171717] ${bg}`}
+                  >
+                    {number}
+                  </span>
+                  <h3 className="font-display text-lg font-bold leading-snug">{title}</h3>
+                  <p className="text-sm text-[var(--muted-fg)] leading-relaxed">{description}</p>
+                </div>
               ))}
             </div>
           </div>
