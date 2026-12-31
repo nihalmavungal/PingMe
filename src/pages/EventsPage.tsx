@@ -353,7 +353,7 @@ export function EventsPage() {
 
       {/* Create / Edit event modal */}
       <Dialog open={formOpen} onOpenChange={setFormOpen}>
-        <DialogContent className="max-w-md">
+        <DialogContent className="sm:max-w-md">
           <DialogHeader>
             <DialogTitle>{editing ? 'Edit event' : 'New event'}</DialogTitle>
             <DialogDescription>
@@ -427,7 +427,7 @@ export function EventsPage() {
 
       {/* Quick add connection for a specific event */}
       <Dialog open={Boolean(addingContactFor)} onOpenChange={(open) => !open && setAddingContactFor(null)}>
-        <DialogContent className="max-w-xl">
+        <DialogContent className="sm:max-w-xl">
           <DialogHeader>
             <DialogTitle>Add connection to {addingContactFor?.name}</DialogTitle>
             <DialogDescription>

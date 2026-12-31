@@ -601,7 +601,7 @@ export function ProfileForm({
 
       {/* Google Drive not yet configured dialog */}
       <Dialog open={driveSetupOpen} onOpenChange={setDriveSetupOpen}>
-        <DialogContent className="max-w-md">
+        <DialogContent className="sm:max-w-md">
           <DialogHeader>
             <DialogTitle>Connect Google Drive</DialogTitle>
             <DialogDescription>
@@ -637,7 +637,7 @@ export function ProfileForm({
 
       {/* Google Drive photo picker dialog */}
       <Dialog open={drivePickerOpen} onOpenChange={setDrivePickerOpen}>
-        <DialogContent className="max-w-md">
+        <DialogContent className="sm:max-w-md">
           <DialogHeader>
             <DialogTitle>Pick a photo from Drive</DialogTitle>
             <DialogDescription>

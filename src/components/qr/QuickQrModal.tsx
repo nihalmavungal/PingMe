@@ -29,7 +29,7 @@ export function QuickQrModal({ open, onOpenChange }: QuickQrModalProps) {
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-sm">
+      <DialogContent className="sm:max-w-sm">
         <DialogHeader>
           <DialogTitle>Your PingMe QR</DialogTitle>
           <DialogDescription>

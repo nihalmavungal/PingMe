@@ -57,8 +57,8 @@ export function QrCodeCard({
 
   return (
     <div className="flex flex-col items-center gap-3.5">
-      {/* Cream QR frame with chunky lime-green corner brackets */}
-      <div className="relative rounded-3xl border-2 border-[var(--border)] bg-[#FFFCF6] p-4 shadow-[4px_4px_0px_var(--shadow-color)]">
+      {/* Cream QR frame with chunky lime-green corner brackets and generous quiet zone */}
+      <div className="relative rounded-3xl border-2 border-[var(--border)] bg-[#FFFCF6] p-5 shadow-[4px_4px_0px_var(--shadow-color)]">
         {/* Corner brackets */}
         <span className="pointer-events-none absolute left-2 top-2 h-5 w-5 rounded-tl-xl border-l-4 border-t-4 border-[#D4FA38]" />
         <span className="pointer-events-none absolute right-2 top-2 h-5 w-5 rounded-tr-xl border-r-4 border-t-4 border-[#D4FA38]" />

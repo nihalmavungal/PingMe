@@ -60,7 +60,7 @@ export function ReturnExchangeModal({
 
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
-      <DialogContent className={needsProfile ? 'max-w-lg' : 'max-w-sm'}>
+      <DialogContent className={needsProfile ? 'sm:max-w-lg' : 'sm:max-w-sm'}>
         <DialogHeader>
           <DialogTitle>
             {needsProfile ? 'Create your card first' : 'Show this QR code'}

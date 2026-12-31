@@ -417,7 +417,7 @@ export function ConnectionsPage() {
       )}
 
       <Dialog open={addOpen} onOpenChange={setAddOpen}>
-        <DialogContent className="max-w-xl">
+        <DialogContent className="sm:max-w-xl">
           <DialogHeader>
             <DialogTitle>Add connection</DialogTitle>
             <DialogDescription>

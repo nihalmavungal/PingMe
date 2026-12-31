@@ -405,7 +405,7 @@ export function SettingsPage() {
 
       {/* Restore mode choice dialog */}
       <Dialog open={Boolean(pendingBackup)} onOpenChange={(open) => !open && setPendingBackup(null)}>
-        <DialogContent className="max-w-md">
+        <DialogContent className="sm:max-w-md">
           <DialogHeader>
             <DialogTitle>Restore backup</DialogTitle>
             <DialogDescription>

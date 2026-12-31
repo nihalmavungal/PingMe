@@ -317,7 +317,7 @@ export function HomePage() {
       <QuickQrModal open={qrOpen} onOpenChange={setQrOpen} />
 
       <Dialog open={addOpen} onOpenChange={setAddOpen}>
-        <DialogContent className="max-w-xl">
+        <DialogContent className="sm:max-w-xl">
           <DialogHeader>
             <DialogTitle>Add a new connection</DialogTitle>
             <DialogDescription>

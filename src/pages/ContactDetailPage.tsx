@@ -291,7 +291,7 @@ export function ContactDetailPage() {
       </div>
 
       <Dialog open={editOpen} onOpenChange={setEditOpen}>
-        <DialogContent className="max-w-xl">
+        <DialogContent className="sm:max-w-xl">
           <DialogHeader>
             <DialogTitle>Edit connection</DialogTitle>
             <DialogDescription>Update contact details, notes, tags, or event.</DialogDescription>
