@@ -19,11 +19,12 @@ import { decodeProfilePayload, extractEncodedPayloadFromScan } from '@/services/
 import { isSingleVCard, parseVCards } from '@/services/vcard';
 import { findDuplicateMatches } from '@/services/duplicates';
 import { getPlatformLabel } from '@/lib/socialPlatforms';
-import { sanitizeHref, toLocalDateTimeInput } from '@/lib/utils';
+import { sanitizeHref } from '@/lib/utils';
 import type { DecodedProfile, DuplicateMatch } from '@/types';
 import { QrScannerView } from '@/components/qr/QrScannerView';
 import { Avatar } from '@/components/common/Avatar';
 import { SocialIcon } from '@/components/common/SocialIcon';
+import { EventPickerField } from '@/components/common/EventPickerField';
 import { DuplicateDialog } from '@/components/common/DuplicateDialog';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -46,7 +47,6 @@ export function ScanPage() {
 
   // User's private context fields (only these are editable when saving someone else's card)
   const [eventId, setEventId] = useState<string>('');
-  const [metAt, setMetAt] = useState<string>(toLocalDateTimeInput());
   const [tagsInput, setTagsInput] = useState<string>('');
   const [notes, setNotes] = useState<string>('');
   const [isFavourite, setIsFavourite] = useState<boolean>(false);
@@ -54,7 +54,6 @@ export function ScanPage() {
 
   const resetContextFields = () => {
     setEventId(activeEvent?.id ?? '');
-    setMetAt(toLocalDateTimeInput());
     setTagsInput('');
     setNotes('');
     setIsFavourite(false);
@@ -121,7 +120,7 @@ export function ScanPage() {
       website: scannedProfile.website,
       socialLinks: scannedProfile.socialLinks,
       eventId: eventId || null,
-      metAt: metAt ? new Date(metAt).toISOString() : new Date().toISOString(),
+      metAt: new Date().toISOString(),
       tags: parsedTags,
       notes: notes.trim() || undefined,
       isFavourite,
@@ -345,34 +344,13 @@ export function ScanPage() {
             </CardHeader>
             <CardContent>
               <form onSubmit={handleConfirmSave} className="space-y-4">
-                <div className="grid gap-3 sm:grid-cols-2">
-                  <div>
-                    <Label htmlFor="sc-event">Event where you met</Label>
-                    <select
-                      id="sc-event"
-                      value={eventId}
-                      onChange={(e) => setEventId(e.target.value)}
-                      className="mt-1 flex h-11 w-full rounded-2xl border-2 border-[var(--border)] bg-[var(--card)] px-3.5 text-base sm:text-sm font-medium text-[var(--fg)] focus:outline-none focus:shadow-[3px_3px_0px_var(--shadow-color)]"
-                    >
-                      <option value="">No event</option>
-                      {events.map((ev) => (
-                        <option key={ev.id} value={ev.id}>
-                          {ev.name}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                  <div>
-                    <Label htmlFor="sc-met">Date &amp; time met</Label>
-                    <Input
-                      id="sc-met"
-                      type="datetime-local"
-                      value={metAt}
-                      onChange={(e) => setMetAt(e.target.value)}
-                      className="mt-1"
-                    />
-                  </div>
-                </div>
+                <EventPickerField
+                  id="sc-event"
+                  label="Event where you met"
+                  value={eventId}
+                  onChange={setEventId}
+                  events={events}
+                />
 
                 <div>
                   <Label htmlFor="sc-tags">Tags (comma separated)</Label>

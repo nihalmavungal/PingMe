@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { Star } from 'lucide-react';
 import type { NetworkingEvent, SocialLink } from '@/types';
-import { toLocalDateTimeInput } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { Input, Label, Textarea } from '@/components/ui/input';
+import { EventPickerField } from './EventPickerField';
 import { SocialLinksEditor } from './SocialLinksEditor';
 
 export interface ContactFormValues {
@@ -54,7 +54,6 @@ export function ContactForm({
       ? initialValues.eventId ?? ''
       : defaultEventId ?? '',
   );
-  const [metAt, setMetAt] = useState(toLocalDateTimeInput(initialValues?.metAt));
   const [isFavourite, setIsFavourite] = useState(Boolean(initialValues?.isFavourite));
   const [socialLinks, setSocialLinks] = useState<SocialLink[]>(initialValues?.socialLinks ?? []);
   const [error, setError] = useState<string | null>(null);
@@ -100,7 +99,7 @@ export function ContactForm({
         notes: notes.trim(),
         tags: parsedTags,
         eventId: eventId || null,
-        metAt: metAt ? new Date(metAt).toISOString() : new Date().toISOString(),
+        metAt: initialValues?.metAt || new Date().toISOString(),
         isFavourite,
         socialLinks,
       });
@@ -202,30 +201,13 @@ export function ContactForm({
             className="mt-1"
           />
         </div>
-        <div>
-          <Label htmlFor="cf-event">Event</Label>
-          <select
+        <div className="sm:col-span-2">
+          <EventPickerField
             id="cf-event"
+            label="Event where you met"
             value={eventId}
-            onChange={(e) => setEventId(e.target.value)}
-            className="mt-1 flex h-11 w-full rounded-2xl border-2 border-[var(--border)] bg-[var(--card)] px-3.5 text-base sm:text-sm font-medium text-[var(--fg)] focus:outline-none focus:shadow-[3px_3px_0px_var(--shadow-color)]"
-          >
-            <option value="">No event</option>
-            {events.map((ev) => (
-              <option key={ev.id} value={ev.id}>
-                {ev.name}
-              </option>
-            ))}
-          </select>
-        </div>
-        <div>
-          <Label htmlFor="cf-met">Met at</Label>
-          <Input
-            id="cf-met"
-            type="datetime-local"
-            value={metAt}
-            onChange={(e) => setMetAt(e.target.value)}
-            className="mt-1"
+            onChange={setEventId}
+            events={events}
           />
         </div>
       </div>
