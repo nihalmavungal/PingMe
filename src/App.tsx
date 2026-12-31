@@ -12,6 +12,7 @@ import { ConnectionsPage } from '@/pages/ConnectionsPage';
 import { ContactDetailPage } from '@/pages/ContactDetailPage';
 import { EventsPage } from '@/pages/EventsPage';
 import { SettingsPage } from '@/pages/SettingsPage';
+import { PrivacyPage } from '@/pages/PrivacyPage';
 
 function AppRoutes() {
   const { settings, loading: settingsLoading } = useSettings();
@@ -24,8 +25,9 @@ function AppRoutes() {
 
   return (
     <Routes>
-      {/* Standalone public digital profile page (no auth, no dashboard chrome) */}
+      {/* Standalone public digital profile & privacy policy pages */}
       <Route path="/p/:payload" element={<PublicProfilePage />} />
+      <Route path="/privacy" element={<PrivacyPage />} />
 
       {/* Onboarding */}
       <Route

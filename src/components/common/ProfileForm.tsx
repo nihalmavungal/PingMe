@@ -1,12 +1,30 @@
 import { useCallback, useRef, useState } from 'react';
-import { Camera, Link2, Sparkles, Trash2 } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Camera, CloudUpload, FolderOpen, Link2, Loader2, Sparkles, Trash2 } from 'lucide-react';
 import type { SharingPreferences, SocialLink } from '@/types';
 import { DEFAULT_SHARING_PREFERENCES } from '@/types';
 import { compressAvatarDataUrlForQr, compressAvatarFile, isSafeUrl } from '@/lib/utils';
 import { extractGitHubAvatarUrl } from '@/lib/socialPlatforms';
+import { useSettings } from '@/hooks/useAppData';
+import {
+  listPingMeDrivePhotos,
+  normalizeSharedPhotoUrl,
+  requestDriveAccessToken,
+  resolveGoogleClientId,
+  uploadPhotoToDrive,
+  type DrivePhotoItem,
+} from '@/services/googleDrive';
 import { Button } from '@/components/ui/button';
 import { Input, Label, Textarea } from '@/components/ui/input';
 import { Switch } from '@/components/ui/switch';
+import { Badge } from '@/components/ui/badge';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog';
 import { Avatar } from './Avatar';
 import {
   buildSocialLinkFromDraft,
@@ -47,11 +65,20 @@ export function ProfileForm({
   secondaryAction,
 }: ProfileFormProps) {
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const driveFileInputRef = useRef<HTMLInputElement>(null);
   const pendingDraftRef = useRef<PendingSocialDraft | null>(null);
+  const { settings } = useSettings();
+  const googleClientId = resolveGoogleClientId(settings.googleClientId);
 
   const [fullName, setFullName] = useState(initialValues?.fullName ?? '');
   const [avatar, setAvatar] = useState<string | undefined>(initialValues?.avatar);
   const [avatarUrl, setAvatarUrl] = useState(initialValues?.avatarUrl ?? '');
+  const [driveConverted, setDriveConverted] = useState(false);
+  const [driveBusy, setDriveBusy] = useState(false);
+  const [driveMessage, setDriveMessage] = useState<string | null>(null);
+  const [driveSetupOpen, setDriveSetupOpen] = useState(false);
+  const [drivePickerOpen, setDrivePickerOpen] = useState(false);
+  const [drivePhotos, setDrivePhotos] = useState<DrivePhotoItem[]>([]);
   const [embedMiniAvatarInQr, setEmbedMiniAvatarInQr] = useState(
     Boolean(initialValues?.embedMiniAvatarInQr),
   );
@@ -95,6 +122,68 @@ export function ProfileForm({
     }
   };
 
+  const handleAvatarUrlChange = (raw: string) => {
+    const { url, convertedFromDrive } = normalizeSharedPhotoUrl(raw);
+    setAvatarUrl(url);
+    setDriveConverted(convertedFromDrive);
+    if (error) setError(null);
+  };
+
+  const handleDriveUploadFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (!googleClientId) {
+      e.target.value = '';
+      setDriveSetupOpen(true);
+      return;
+    }
+
+    setDriveBusy(true);
+    setDriveMessage('Signing in to Google Drive...');
+    setError(null);
+    try {
+      const token = await requestDriveAccessToken(googleClientId);
+      setDriveMessage('Uploading photo to your Drive...');
+      const uploaded = await uploadPhotoToDrive(file, token);
+      setAvatarUrl(uploaded.url);
+      setAvatar(uploaded.previewDataUrl);
+      const mini = await compressAvatarDataUrlForQr(uploaded.previewDataUrl, 48);
+      setQrAvatarThumbnail(mini);
+      setDriveConverted(false);
+      setPrefs((prev) => ({ ...prev, avatar: true }));
+      setDriveMessage('Uploaded to your Drive (PingMe folder)!');
+    } catch (err) {
+      setDriveMessage(null);
+      setError(err instanceof Error ? err.message : 'Google Drive upload failed.');
+    } finally {
+      setDriveBusy(false);
+      e.target.value = '';
+    }
+  };
+
+  const handleOpenDrivePicker = async () => {
+    if (!googleClientId) {
+      setDriveSetupOpen(true);
+      return;
+    }
+
+    setDriveBusy(true);
+    setDriveMessage('Loading your Drive photos...');
+    setError(null);
+    try {
+      const token = await requestDriveAccessToken(googleClientId);
+      const photos = await listPingMeDrivePhotos(token);
+      setDrivePhotos(photos);
+      setDrivePickerOpen(true);
+      setDriveMessage(null);
+    } catch (err) {
+      setDriveMessage(null);
+      setError(err instanceof Error ? err.message : 'Could not open Google Drive.');
+    } finally {
+      setDriveBusy(false);
+    }
+  };
+
   const handleToggleMiniQr = async (checked: boolean) => {
     setEmbedMiniAvatarInQr(checked);
     if (checked && avatar && !qrAvatarThumbnail) {
@@ -120,7 +209,7 @@ export function ProfileForm({
       return;
     }
 
-    const cleanAvatarUrl = avatarUrl.trim();
+    const { url: cleanAvatarUrl } = normalizeSharedPhotoUrl(avatarUrl);
     if (cleanAvatarUrl && (!/^https:\/\//i.test(cleanAvatarUrl) || !isSafeUrl(cleanAvatarUrl))) {
       setError('Shared photo URL must start with https://');
       return;
@@ -240,20 +329,76 @@ export function ProfileForm({
             id="pf-avatar-url"
             type="url"
             value={avatarUrl}
-            onChange={(e) => setAvatarUrl(e.target.value)}
-            placeholder="https://github.com/username.png"
+            onChange={(e) => handleAvatarUrlChange(e.target.value)}
+            placeholder="Paste any https:// or Google Drive share link"
           />
-          {githubAvatarSuggestion && avatarUrl !== githubAvatarSuggestion && (
+
+          {driveConverted && (
+            <Badge variant="accent" className="text-[11px]">
+              Google Drive share link converted automatically!
+            </Badge>
+          )}
+
+          {driveMessage && (
+            <p className="flex items-center gap-1.5 text-xs font-semibold text-[var(--fg)]">
+              {driveBusy && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
+              <span>{driveMessage}</span>
+            </p>
+          )}
+
+          <div className="flex flex-wrap items-center gap-2">
             <Button
               type="button"
-              variant="lavender"
+              variant="secondary"
               size="sm"
-              onClick={() => setAvatarUrl(githubAvatarSuggestion)}
+              disabled={driveBusy}
+              onClick={() => {
+                if (!googleClientId) {
+                  setDriveSetupOpen(true);
+                  return;
+                }
+                driveFileInputRef.current?.click();
+              }}
             >
-              <Sparkles className="h-3.5 w-3.5" />
-              Use my GitHub photo
+              <CloudUpload className="h-3.5 w-3.5" />
+              Upload to Drive
             </Button>
-          )}
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              disabled={driveBusy}
+              onClick={handleOpenDrivePicker}
+            >
+              <FolderOpen className="h-3.5 w-3.5" />
+              Pick from Drive
+            </Button>
+            {githubAvatarSuggestion && avatarUrl !== githubAvatarSuggestion && (
+              <Button
+                type="button"
+                variant="lavender"
+                size="sm"
+                onClick={() => {
+                  setAvatarUrl(githubAvatarSuggestion);
+                  setDriveConverted(false);
+                }}
+              >
+                <Sparkles className="h-3.5 w-3.5" />
+                Use GitHub photo
+              </Button>
+            )}
+          </div>
+          <input
+            ref={driveFileInputRef}
+            type="file"
+            accept="image/*"
+            className="hidden"
+            onChange={handleDriveUploadFile}
+          />
+          <p className="text-[11px] text-[var(--muted-fg)]">
+            Tip: Or upload manually to Google Drive → Share → <em>Anyone with the link</em> → paste
+            the link above. PingMe converts it automatically!
+          </p>
           {avatar && (
             <div className="flex items-center justify-between gap-3 border-t border-[var(--border)]/20 pt-2.5">
               <div className="min-w-0">
@@ -453,6 +598,97 @@ export function ProfileForm({
           {saving ? 'Saving...' : submitLabel}
         </Button>
       </div>
+
+      {/* Google Drive not yet configured dialog */}
+      <Dialog open={driveSetupOpen} onOpenChange={setDriveSetupOpen}>
+        <DialogContent className="max-w-md">
+          <DialogHeader>
+            <DialogTitle>Connect Google Drive</DialogTitle>
+            <DialogDescription>
+              Direct one-tap Drive upload needs a free Google Cloud OAuth Client ID.
+            </DialogDescription>
+          </DialogHeader>
+          <div className="space-y-3 text-sm text-[var(--muted-fg)] leading-relaxed">
+            <p>
+              <strong className="text-[var(--fg)]">Works right now with zero setup:</strong> Upload
+              your photo to Google Drive → <em>Share → Anyone with the link</em> → copy link and
+              paste it into <strong>Shared photo URL</strong>. PingMe auto-converts it!
+            </p>
+            <p>
+              <strong className="text-[var(--fg)]">Want one-tap upload?</strong> Add a free Google
+              OAuth Client ID in{' '}
+              <Link
+                to="/settings"
+                onClick={() => setDriveSetupOpen(false)}
+                className="font-semibold text-[var(--fg)] underline underline-offset-4"
+              >
+                Settings → Google Drive
+              </Link>{' '}
+              (or set <code>VITE_GOOGLE_CLIENT_ID</code> when building).
+            </p>
+          </div>
+          <div className="flex justify-end">
+            <Button type="button" onClick={() => setDriveSetupOpen(false)}>
+              Got it
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Google Drive photo picker dialog */}
+      <Dialog open={drivePickerOpen} onOpenChange={setDrivePickerOpen}>
+        <DialogContent className="max-w-md">
+          <DialogHeader>
+            <DialogTitle>Pick a photo from Drive</DialogTitle>
+            <DialogDescription>
+              Showing images previously uploaded to your Drive through PingMe.
+            </DialogDescription>
+          </DialogHeader>
+          {drivePhotos.length === 0 ? (
+            <div className="py-6 text-center space-y-3">
+              <p className="text-sm text-[var(--muted-fg)]">
+                No PingMe photos found in your Google Drive yet.
+              </p>
+              <Button
+                type="button"
+                size="sm"
+                onClick={() => {
+                  setDrivePickerOpen(false);
+                  driveFileInputRef.current?.click();
+                }}
+              >
+                <CloudUpload className="h-3.5 w-3.5" />
+                Upload one now
+              </Button>
+            </div>
+          ) : (
+            <div className="grid grid-cols-3 gap-2.5 max-h-64 overflow-y-auto py-1">
+              {drivePhotos.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => {
+                    setAvatarUrl(item.directUrl);
+                    setDriveConverted(false);
+                    setPrefs((prev) => ({ ...prev, avatar: true }));
+                    setDrivePickerOpen(false);
+                    setDriveMessage('Photo selected from Google Drive!');
+                  }}
+                  className="group relative aspect-square overflow-hidden rounded-2xl border-2 border-[var(--border)] bg-[var(--muted)] cursor-pointer hover:shadow-[3px_3px_0px_var(--shadow-color)] transition-shadow"
+                  title={item.name}
+                >
+                  <img
+                    src={item.thumbnailUrl}
+                    alt={item.name}
+                    referrerPolicy="no-referrer"
+                    className="h-full w-full object-cover"
+                  />
+                </button>
+              ))}
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
     </form>
   );
 }

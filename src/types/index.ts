@@ -105,6 +105,7 @@ export interface AppSettings {
   sharingPreferences: SharingPreferences;
   lastBackupAt?: string | null;
   publicBaseUrl?: string | null;
+  googleClientId?: string | null;
 }
 
 /**

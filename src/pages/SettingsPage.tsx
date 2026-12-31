@@ -1,4 +1,5 @@
-import { useRef, useState } from 'react';
+import { useState, useRef } from 'react';
+import { Link } from 'react-router-dom';
 import {
   AlertTriangle,
   CheckCircle2,
@@ -55,6 +56,7 @@ export function SettingsPage() {
   const [pendingBackup, setPendingBackup] = useState<BackupData | null>(null);
   const [wipeOpen, setWipeOpen] = useState(false);
   const [baseUrlInput, setBaseUrlInput] = useState(settings.publicBaseUrl ?? '');
+  const [googleClientIdInput, setGoogleClientIdInput] = useState(settings.googleClientId ?? '');
 
   const handleExportJson = async () => {
     const payload = await createBackupPayload();
@@ -139,6 +141,23 @@ export function SettingsPage() {
     }
     await updateSettings({ publicBaseUrl: trimmed || null });
     toast({ title: 'Share URL base saved', variant: 'success' });
+  };
+
+  const handleSaveGoogleClientId = async () => {
+    const trimmed = googleClientIdInput.trim();
+    if (trimmed && !trimmed.endsWith('.apps.googleusercontent.com')) {
+      toast({
+        title: 'Check Client ID',
+        description: 'Google OAuth Web Client IDs end with .apps.googleusercontent.com',
+        variant: 'error',
+      });
+      return;
+    }
+    await updateSettings({ googleClientId: trimmed || null });
+    toast({
+      title: trimmed ? 'Google Drive Client ID saved' : 'Google Drive Client ID cleared',
+      variant: 'success',
+    });
   };
 
   const THEME_OPTIONS: { value: ThemeMode; label: string; icon: typeof Sun }[] = [
@@ -306,6 +325,41 @@ export function SettingsPage() {
         </CardContent>
       </Card>
 
+      {/* Optional Google Drive OAuth Client ID */}
+      <Card>
+        <CardHeader>
+          <CardTitle>Google Drive photo upload (optional)</CardTitle>
+          <CardDescription>
+            Paste your Google Cloud OAuth Web Client ID to enable one-tap uploads to each
+            user&apos;s own Google Drive (`drive.file` scope). Pasting Drive share links already
+            works with zero setup.
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-3">
+          <div className="flex flex-col sm:flex-row gap-2">
+            <div className="flex-1">
+              <Label htmlFor="google-client-id" className="sr-only">
+                Google OAuth Client ID
+              </Label>
+              <Input
+                id="google-client-id"
+                value={googleClientIdInput}
+                onChange={(e) => setGoogleClientIdInput(e.target.value)}
+                placeholder="123456789-abc.apps.googleusercontent.com"
+              />
+            </div>
+            <Button variant="outline" onClick={handleSaveGoogleClientId}>
+              Save ID
+            </Button>
+          </div>
+          {import.meta.env.VITE_GOOGLE_CLIENT_ID && (
+            <p className="text-[11px] font-medium text-[var(--muted-fg)]">
+              Built-in Client ID is active for this deployment (leave blank to use default).
+            </p>
+          )}
+        </CardContent>
+      </Card>
+
       {/* Privacy & Security notice */}
       <Card>
         <CardHeader>
@@ -323,7 +377,13 @@ export function SettingsPage() {
             • Shared QR codes use URL-safe compression (`lz-string`), not encryption. Anyone with
             the QR code or link can read the fields you marked as shareable.
           </p>
-          <p>• PingMe is open-source software licensed under AGPL-3.0 with zero analytics or tracking.</p>
+          <p>
+            • PingMe is open-source software licensed under AGPL-3.0 with zero analytics or
+            tracking.{' '}
+            <Link to="/privacy" className="font-semibold text-[var(--fg)] underline underline-offset-4">
+              Read full Privacy Policy
+            </Link>
+          </p>
         </CardContent>
       </Card>
 

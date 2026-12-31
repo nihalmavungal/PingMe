@@ -150,6 +150,7 @@ export const settingsSchema = z.object({
   sharingPreferences: sharingPreferencesSchema.optional(),
   lastBackupAt: z.string().nullable().optional(),
   publicBaseUrl: z.string().max(500).nullable().optional(),
+  googleClientId: z.string().max(250).nullable().optional(),
 });
 
 export const backupSchema = z.object({

@@ -67,6 +67,18 @@ src/
 - **Offline vs. first scan:** Once cached, PingMe works completely offline on your device. Someone opening your shared URL for the very first time on their phone may need an internet connection to load the web app.
 - **Safe URL handling:** Social links and website URLs are restricted to `http:`, `https:`, `mailto:`, and `tel:` schemes.
 
+## Optional: One-Tap Google Drive Photo Upload
+
+PingMe already supports **pasting any Google Drive share link** (it automatically converts `drive.google.com/file/d/.../view` links into direct image URLs with zero setup).
+
+To also enable **direct one-tap Upload & Pick from Google Drive** (stores photos in each user's own Drive `PingMe/` folder using the minimal `drive.file` scope — no backend required):
+
+1. Open [Google Cloud Console](https://console.cloud.google.com/) and create a free project.
+2. Enable the **Google Drive API**.
+3. Configure the **OAuth consent screen** (External, add the non-sensitive `drive.file` scope, homepage `https://<user>.github.io/PingMe/`, and privacy policy `https://<user>.github.io/PingMe/#/privacy`).
+4. Create an **OAuth Client ID** of type **Web application** and add your origin (e.g. `https://<user>.github.io` and `http://127.0.0.1:5173`) under **Authorized JavaScript origins**.
+5. Add that Client ID as a GitHub Actions Repository Variable named `VITE_GOOGLE_CLIENT_ID` (in **Settings → Secrets and variables → Actions → Variables**), or paste it directly inside **Settings → Google Drive** in the app.
+
 ## GitHub Pages Deployment
 
 1. Push this repository to GitHub.
